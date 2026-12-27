@@ -9,6 +9,19 @@
 <style>
 :root{--bg:#f6f5ef;--bg-glow:#e8eee5;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#234b38;--green2:#37664b;--mint:#e9f0e8;--gold:#d6ad69;--line:#e7e8df;--shadow:0 14px 38px rgba(35,55,42,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,var(--bg-glow) 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .35s ease,color .25s ease}
+
+/* Loading screen */
+#loadingScreen{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#183829 0%,#264f3b 55%,#3a664c 100%);color:#fff;transition:opacity .45s ease,visibility .45s ease}
+#loadingScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-box{max-width:520px;width:100%;text-align:center;background:rgba(255,254,250,.09);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:34px 28px;backdrop-filter:blur(10px);box-shadow:0 24px 64px rgba(0,0,0,.28)}
+.loader-logo{width:76px;height:76px;border-radius:20px;object-fit:cover;box-shadow:0 12px 28px rgba(0,0,0,.28);border:2px solid rgba(232,201,143,.75);margin:0 auto 14px;display:block}
+.loader-kicker{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#e8c98f;font-weight:800;margin-bottom:10px}
+.loader-verse{font-family:Georgia,serif;font-size:clamp(19px,3vw,24px);line-height:1.55;margin:0 0 12px;color:#fffefa}
+.loader-ref{font-size:13px;font-weight:700;color:#e8c98f;letter-spacing:.3px}
+.loader-bar{height:4px;width:160px;margin:22px auto 0;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.loader-bar::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,#d6ad69,#f4dfb2);border-radius:999px;animation:loaderSlide 1.15s ease-in-out infinite}
+@keyframes loaderSlide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+
 header{position:sticky;top:0;z-index:4;background:rgba(31,68,49,.96);backdrop-filter:blur(14px);color:white;padding:13px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 22px #172d201c}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:850;letter-spacing:-.5px}.brand img{width:28px;height:28px;border-radius:7px;object-fit:cover}.brand span{color:#e8c98f}nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s}button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #1b38251b}button:active{transform:translateY(0)}button.secondary{background:#edf2ec;color:var(--green)}button.gold{background:var(--gold);color:#2d281f}button:disabled{opacity:.45;cursor:not-allowed}
 main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
@@ -87,6 +100,15 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 </style>
 </head>
 <body>
+<div id="loadingScreen" role="status" aria-live="polite">
+  <div class="loader-box">
+    <img class="loader-logo" src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Jesus Bible App logo">
+    <div class="loader-kicker">Daily Verse</div>
+    <p class="loader-verse" id="loaderVerseText">“Your word is a lamp unto my feet, and a light unto my path.”</p>
+    <div class="loader-ref" id="loaderVerseRef">Psalm 119:105 (KJV)</div>
+    <div class="loader-bar" aria-hidden="true"></div>
+  </div>
+</div>
 <header>
   <div class="brand" onclick="showPage('home')" style="cursor:pointer"><img src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Bible Study icon"><span>Jesus Bible</span> App</div>
   <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
@@ -240,6 +262,35 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+const dailyVerses = [
+  { text:"“Your word is a lamp unto my feet, and a light unto my path.”", ref:"Psalm 119:105 (KJV)" },
+  { text:"“This is the day which the LORD hath made; we will rejoice and be glad in it.”", ref:"Psalm 118:24 (KJV)" },
+  { text:"“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”", ref:"Proverbs 3:5 (KJV)" },
+  { text:"“Fear thou not; for I am with thee: be not dismayed; for I am thy God.”", ref:"Isaiah 41:10 (KJV)" },
+  { text:"“I can do all things through Christ which strengtheneth me.”", ref:"Philippians 4:13 (KJV)" },
+  { text:"“Be strong and of a good courage; be not afraid, neither be thou dismayed.”", ref:"Joshua 1:9 (KJV)" },
+  { text:"“The LORD is my shepherd; I shall not want.”", ref:"Psalm 23:1 (KJV)" }
+];
+(function initDailyLoaderVerse(){
+  const now=new Date();
+  const start=new Date(now.getFullYear(),0,0);
+  const dayOfYear=Math.floor((now-start)/86400000);
+  const v=dailyVerses[dayOfYear%dailyVerses.length];
+  const t=document.getElementById("loaderVerseText");
+  const r=document.getElementById("loaderVerseRef");
+  if(t)t.textContent=v.text;
+  if(r)r.textContent=v.ref;
+})();
+
+function hideLoadingScreen(){
+  const el=document.getElementById("loadingScreen");
+  if(!el||el.classList.contains("hide"))return;
+  el.classList.add("hide");
+  setTimeout(()=>{if(el.parentNode)el.remove();},500);
+}
+window.addEventListener("load",()=>setTimeout(hideLoadingScreen,1200));
+setTimeout(hideLoadingScreen,3200);
 
 // 1) Replace these values with your Firebase project's web app configuration.
 const firebaseConfig = {
