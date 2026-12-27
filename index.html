@@ -97,6 +97,7 @@ input[type=text],input[type=email],input[type=password],input[type=tel],select,t
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
 // 1) Replace these values with your Firebase project's web app configuration.
 const firebaseConfig = {
@@ -114,7 +115,7 @@ const firebaseConfig = {
 let app, auth, db, firebaseReady=false, confirmationResult=null, recaptcha=null, currentUser=null;
 try {
   if(firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase setup required");
-  app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); firebaseReady=true;
+  app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); const analytics=getAnalytics(app); firebaseReady=true;
   onAuthStateChanged(auth, async user=>{currentUser=user; updateAccount(); if(user) await loadCloudProgress();});
 } catch(e) { console.info("Firebase not configured yet. Local mode enabled."); }
 
