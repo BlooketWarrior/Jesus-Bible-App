@@ -351,8 +351,39 @@ const suggestions=[
  {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
  {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is the substance of things hoped for, the evidence of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
 ];
-window.sendChat=()=>{const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;addBubble(q,"user");input.value="";const lower=q.toLowerCase();let s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));if(!s)s={verse:"Proverbs 16:3",text:"Commit thy works unto the LORD, and thy thoughts shall be established.",tip:"A good place to begin is the Gospel of John. Read a chapter, note what you learn about Jesus, and write down a question to explore."};setTimeout(()=>addBubble(`Here is a passage to consider:\n\n${s.verse} (KJV)\n“${s.text}”\n\nStudy suggestion: ${s.tip}\n\nWould you like to read this passage in the Bible Library?`,"bot"),180);};
-function addBubble(t,type){const el=document.createElement("div");el.className="bubble "+type;el.textContent=t;const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;}
+window.sendChat=()=>{
+ const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;
+ addBubble(q,"user");input.value="";
+ const lower=q.toLowerCase();
+ let answer="";
+ // Match questions about Jesus' birth and Christmas with the relevant narrative passage.
+ if(/(birth|born|nativity|christmas|manger|shepherd|bethlehem|virgin mary)/i.test(lower) &&
+    /(jesus|christ|birth|born|nativity|christmas|manger|shepherd|bethlehem|mary)/i.test(lower)){
+   answer="**Luke 2:1–20:** The most detailed account of the birth itself. It covers the Roman census, Mary and Joseph traveling to Bethlehem, Jesus being laid in a manger, and the angels announcing the news to the shepherds.\n\nYou can also read **Matthew 1:18–25** for the angel's message to Joseph and **Matthew 2:1–12** for the visit of the wise men.";
+ } else if(/(wise men|magi|three kings|star of bethlehem)/i.test(lower)){
+   answer="**Matthew 2:1–12:** Read about the wise men who followed the star to find Jesus, worshiped Him, and brought gifts of gold, frankincense, and myrrh.\n\nFor the birth story itself, also read **Luke 2:1–20**.";
+ } else if(/(resurrection|risen|empty tomb|easter)/i.test(lower)){
+   answer="**Luke 24:1–12:** The women visit Jesus' tomb and discover that it is empty. The angels remind them that Jesus has risen.\n\nYou can also read **John 20:1–18** for Mary's encounter with the risen Jesus.";
+ } else if(/(crucifixion|cross|jesus died|death of jesus|calvary)/i.test(lower)){
+   answer="**Luke 23:26–49:** This passage describes Jesus carrying the cross, being crucified, speaking to the criminals beside Him, and His final moments.\n\nYou can also compare **Matthew 27:32–56**.";
+ } else if(/(love one another|love your neighbor|loving others)/i.test(lower)){
+   answer="**John 13:34–35:** Jesus gives His disciples a new commandment: to love one another as He has loved them. He says this love will show others that they are His disciples.\n\nYou can also read **1 Corinthians 13:4–7** for a description of love.";
+ } else {
+   const s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));
+   if(s)answer=`**${s.verse}:** “${s.text}”\n\n${s.tip}`;
+   else answer="A good place to begin is **John 1:1–14**, which introduces Jesus as the Word who came into the world. If you tell me a little more about the topic or question, I can suggest a more specific Bible passage.";
+ }
+ setTimeout(()=>addBubble(answer,"bot"),180);
+};
+function addBubble(t,type){
+ const el=document.createElement("div");el.className="bubble "+type;
+ if(type==="bot"){
+   // Safely render the limited bold formatting used in Bible Guide responses.
+   const safe=escapeHTML(t).replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\n/g,"<br>");
+   el.innerHTML=safe;
+ }else el.textContent=t;
+ const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;
+}
 window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("bibleStudyNotes",notes);document.getElementById("notesStatus").textContent="Notes saved on this device.";if(currentUser&&database){try{await update(ref(database,`users/${currentUser.uid}`),{notes,updatedAt:new Date().toISOString()});document.getElementById("notesStatus").textContent="Notes saved and synced to your account.";}catch(e){console.warn("Cloud notes save failed",e);document.getElementById("notesStatus").textContent="Saved locally; cloud sync failed. Check database rules.";}}};
 document.getElementById("notes").value=localStorage.getItem("bibleStudyNotes")||"";
 window.openAuth=()=>document.getElementById("authModal").classList.add("show");window.closeAuth=()=>document.getElementById("authModal").classList.remove("show");
