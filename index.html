@@ -11,6 +11,31 @@ header{position:sticky;top:0;z-index:4;background:rgba(31,68,49,.96);backdrop-fi
 main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
 input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
 .modal{position:fixed;inset:0;background:#101b14a8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:8}.modal.show{display:flex}.modalbox{background:var(--paper);border:1px solid #ffffff80;border-radius:22px;padding:25px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0003}.modalbox h2{font-family:Georgia,serif;color:var(--green);margin:0}.modalbox>*{margin-bottom:11px}.modalbox .muted{font-size:12px}.modalbox .tabs{width:100%}.modalbox .tabs button{flex:1}.modalbox>button[onclick="googleSignIn()"]{background:#fff;color:#27332a;border:1px solid var(--line)}#recaptcha-container{overflow:hidden}.status{line-height:1.4}
+
+/* Account dropdown and settings */
+.user-menu-wrap{position:relative;z-index:7}
+.user-menu-trigger{display:flex;align-items:center;gap:8px;background:#ffffff12;color:#fff;padding:5px 10px 5px 5px;border:1px solid #ffffff35;border-radius:30px;font-size:13px}
+.user-menu-trigger:hover{background:#ffffff20;box-shadow:none}
+.user-menu-trigger .header-avatar{flex:0 0 34px}
+.user-menu-trigger .chevron{font-size:12px;color:#e8c98f;margin-left:2px}
+.user-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:185px;background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:7px;box-shadow:0 15px 38px #15271930}
+.user-dropdown.open{display:block}
+.user-dropdown button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#263b2d;padding:11px 12px;border-radius:10px}
+.user-dropdown button:hover{background:#edf2eb;box-shadow:none}
+.user-dropdown .logout-option{color:#a33e32}
+.settings-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:16px;box-shadow:var(--shadow)}
+.settings-card h2{font:600 22px Georgia,serif;color:#263b2d;margin:0 0 7px}
+.settings-card label{display:block;font-size:13px;font-weight:750;color:#405247;margin-bottom:14px}
+.settings-card input,.settings-card select{display:block;margin-top:6px;font-weight:400}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.full-field{grid-column:1/-1}
+.account-detail{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.account-detail:last-child{border-bottom:0}
+.account-detail span{color:var(--muted)}
+.account-detail strong{text-align:right;color:#304637;overflow-wrap:anywhere}
+.logout-button{background:#a84438}
+@media(max-width:760px){.settings-card{padding:18px}.settings-grid{grid-template-columns:1fr}.full-field{grid-column:auto}}
+
 @media(max-width:760px){header{padding:12px 15px;align-items:flex-start}.brand{font-size:19px}nav{justify-content:flex-end}nav button{font-size:12px;padding:9px 10px}.span8,.span4,.span6{grid-column:span 12}main{margin:19px auto;padding:0 13px}.hero{padding:27px 23px;border-radius:20px}.hero:after{right:-15px;font-size:150px}.card{padding:19px;border-radius:17px}.card h2{font-size:21px}.books{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}.timer{font-size:48px}.chatlog{height:230px}}
 @media(max-width:390px){header{display:block}.brand{margin-bottom:9px}nav{justify-content:flex-start}.tabs{width:100%}.tab{flex:1;padding:8px 9px;font-size:13px}.books{gap:7px}.book{padding:10px;font-size:13px}}
 
@@ -50,7 +75,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 <header>
   <div class="brand" onclick="showPage('home')" style="cursor:pointer">✦ <span>Bible</span> Study</div>
   <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
-  <div class="header-user"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span></div>
+  <div class="user-menu-wrap"><button class="user-menu-trigger" id="userMenuTrigger" onclick="toggleUserMenu()" aria-expanded="false"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span><span class="chevron">▾</span></button><div class="user-dropdown" id="userDropdown"><button onclick="openSettings()">⚙️ <span>Settings</span></button><button class="logout-option" onclick="signOutUser()">↪ <span>Logout</span></button></div></div>
 </header>
 <main>
   <section id="page-home" class="page active">
@@ -149,6 +174,19 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
       </div>
     </section>
   </section>
+  <section id="page-settings" class="page">
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your profile and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="settings-card"><h2>Personal information</h2><p class="muted">These details are saved to your Bible Study account.</p>
+      <div class="settings-grid">
+        <label>Gender<select id="profileGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option><option>Other</option></select></label>
+        <label>Date of Birth<input id="profileDob" type="date"></label>
+        <label class="full-field">Country<input id="profileCountry" type="text" placeholder="Enter your country" autocomplete="country-name"></label>
+      </div><button onclick="saveProfileSettings()">Save changes</button><p class="status" id="settingsStatus" aria-live="polite"></p>
+    </div>
+    <div class="settings-card"><h2>Account details</h2><div class="account-detail"><span>Phone Number</span><strong id="settingsPhone">Not linked</strong></div><div class="account-detail"><span>Member Date Joined</span><strong id="settingsJoined">—</strong></div><div class="account-detail"><span>Sign-in method</span><strong id="settingsProvider">—</strong></div></div>
+    <div class="settings-card" id="passwordSettings" style="display:none"><h2>Change password</h2><p class="muted">For accounts created with email and password. Your current password is never displayed.</p><label>New password<input id="newAccountPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password"></label><label>Confirm new password<input id="confirmAccountPassword" type="password" placeholder="Re-enter new password" minlength="6" autocomplete="new-password"></label><button onclick="changeAccountPassword()">Update password</button><p class="status" id="passwordStatus" aria-live="polite"></p></div>
+    <div class="settings-card"><button class="logout-button" onclick="signOutUser()">Log out of Bible Study</button></div>
+  </section>
 </main>
 <footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
 
@@ -175,7 +213,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
@@ -192,7 +230,7 @@ const firebaseConfig = {
 };
 // Firebase Hosting site ID (used by Firebase CLI hosting configuration):
 // jesus-bible-app-1dc02
-let app, auth, database, firebaseReady=false, confirmationResult=null, recaptcha=null, currentUser=null;
+let app, auth, database, firebaseReady=false, confirmationResult=null, recaptcha=null, currentUser=null, accountProfile={};
 try {
   if(firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase setup required");
   app=initializeApp(firebaseConfig); auth=getAuth(app); database=getDatabase(app); const analytics=getAnalytics(app); firebaseReady=true;
@@ -248,14 +286,48 @@ function renderProgress(){
 }
 function updateAccount(){
  const name=currentUser?(currentUser.displayName||currentUser.email?.split("@")[0]||currentUser.phoneNumber||"Reader"):"Guest";
- document.getElementById("accountStatus").textContent=currentUser?"Signed in: "+name+" · progress sync enabled":"Not signed in — progress is saved on this device.";
+ const accountStatus=document.getElementById("accountStatus");
+ if(accountStatus)accountStatus.textContent=currentUser?"Signed in: "+name+" · progress sync enabled":"Not signed in — progress is saved on this device.";
  document.getElementById("homeUsername").textContent=name;document.getElementById("welcomeName").textContent=name;
  document.getElementById("headerUser").textContent=name;document.getElementById("headerAvatar").textContent=(name[0]||"G").toUpperCase();
  document.getElementById("profileSubtitle").textContent=currentUser?"Your reading journey is syncing to your account.":"Sign in to keep your progress when you switch devices.";
  document.getElementById("homeBadge").textContent=rewardMonth()?`${emojiForMonth(rewardMonth())} ${rewardMonth()} month${rewardMonth()===1?"":"s"}`:"";
  document.getElementById("homeBadge").style.display=rewardMonth()?"inline-flex":"none";
  document.getElementById("headerBadge").textContent=rewardMonth()?emojiForMonth(rewardMonth()):"";
+ const emailPassword=!!currentUser?.providerData?.some(p=>p.providerId==="password");
+ document.getElementById("passwordSettings").style.display=emailPassword?"block":"none";
+ document.getElementById("settingsPhone").textContent=currentUser?.phoneNumber||"Not linked";
+ const joined=currentUser?.metadata?.creationTime;
+ document.getElementById("settingsJoined").textContent=joined?new Date(joined).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"Not available";
+ const providers=(currentUser?.providerData||[]).map(p=>({google:"Google",password:"Email and password",phone:"Phone"}[p.providerId]||p.providerId));
+ document.getElementById("settingsProvider").textContent=providers.length?providers.join(", "):"Guest";
+ if(!currentUser){document.getElementById("profileGender").value="";document.getElementById("profileDob").value="";document.getElementById("profileCountry").value="";}
+ else{document.getElementById("profileGender").value=accountProfile.gender||"";document.getElementById("profileDob").value=accountProfile.dateOfBirth||"";document.getElementById("profileCountry").value=accountProfile.country||"";}
 }
+
+
+window.toggleUserMenu=()=>{const menu=document.getElementById("userDropdown"),open=menu.classList.toggle("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded",String(open));};
+document.addEventListener("click",e=>{const wrap=document.querySelector(".user-menu-wrap");if(wrap&&!wrap.contains(e.target)){document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");}});
+window.openSettings=async()=>{
+ document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");
+ if(currentUser&&database){document.getElementById("settingsStatus").textContent="Loading profile…";try{const snap=await get(ref(database,`users/${currentUser.uid}/profile`));accountProfile=snap.exists()?snap.val():{};}catch(e){accountProfile={};document.getElementById("settingsStatus").textContent="Could not load saved profile details. You can still edit them.";}}
+ updateAccount();showPage("settings");
+};
+window.saveProfileSettings=async()=>{
+ if(!currentUser||!database){document.getElementById("settingsStatus").textContent="Sign in to save profile details to your account.";return;}
+ const profile={gender:document.getElementById("profileGender").value,dateOfBirth:document.getElementById("profileDob").value,country:document.getElementById("profileCountry").value.trim()};
+ try{await update(ref(database,`users/${currentUser.uid}/profile`),profile);accountProfile=profile;document.getElementById("settingsStatus").textContent="Profile settings saved.";}
+ catch(e){document.getElementById("settingsStatus").textContent="Unable to save. Check your Realtime Database rules and try again.";console.error(e);}
+};
+window.changeAccountPassword=async()=>{
+ const status=document.getElementById("passwordStatus"),password=document.getElementById("newAccountPassword").value,confirm=document.getElementById("confirmAccountPassword").value;
+ if(!currentUser||!currentUser.providerData.some(p=>p.providerId==="password")){status.textContent="Password changes are only available for email/password accounts.";return;}
+ if(password.length<6){status.textContent="Use a password with at least 6 characters.";return;}
+ if(password!==confirm){status.textContent="The passwords do not match.";return;}
+ try{await updatePassword(currentUser,password);document.getElementById("newAccountPassword").value="";document.getElementById("confirmAccountPassword").value="";status.textContent="Password updated successfully.";}
+ catch(e){status.textContent=e.code==="auth/requires-recent-login"?"For security, sign out and sign back in before changing your password.":"Could not update password: "+e.message;}
+};
+
 window.showPage=id=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));
  window.scrollTo({top:0,behavior:"smooth"});
@@ -290,9 +362,9 @@ window.googleSignIn=async()=>{if(!firebaseReady)return authMessage("Add your Fir
 window.emailAuth=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");const email=document.getElementById("authEmail").value,password=document.getElementById("authPassword").value;try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);closeAuth();}catch(e){authMessage(e.message);}};
 window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmationResult=await signInWithPhoneNumber(auth,document.getElementById("authPhone").value,recaptcha);authMessage("Verification code sent by SMS.");}catch(e){authMessage(e.message);if(recaptcha){recaptcha.clear();recaptcha=null;}}};
 window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
-window.signOutUser=async()=>{if(auth&&currentUser)await signOut(auth);authMessage("Signed out.");};
+window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
 async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("bibleStudyNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("bibleStudyNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 document.getElementById("timer").textContent="60:00";renderBooks();renderProgress();updateAccount();
 </script>
