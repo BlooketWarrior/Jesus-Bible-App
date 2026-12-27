@@ -7,11 +7,11 @@
 <link rel="icon" type="image/png" href="https://i.postimg.cc/nrV9ZCx6/Bible-app.png">
 <link rel="apple-touch-icon" href="https://i.postimg.cc/nrV9ZCx6/Bible-app.png">
 <style>
-:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#234b38;--green2:#37664b;--mint:#e9f0e8;--gold:#d6ad69;--line:#e7e8df;--shadow:0 14px 38px rgba(35,55,42,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#e8eee5 0,transparent 34%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{--bg:#f6f5ef;--bg-glow:#e8eee5;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#234b38;--green2:#37664b;--mint:#e9f0e8;--gold:#d6ad69;--line:#e7e8df;--shadow:0 14px 38px rgba(35,55,42,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,var(--bg-glow) 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .35s ease,color .25s ease}
 header{position:sticky;top:0;z-index:4;background:rgba(31,68,49,.96);backdrop-filter:blur(14px);color:white;padding:13px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 22px #172d201c}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:850;letter-spacing:-.5px}.brand img{width:28px;height:28px;border-radius:7px;object-fit:cover}.brand span{color:#e8c98f}nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s}button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #1b38251b}button:active{transform:translateY(0)}button.secondary{background:#edf2ec;color:var(--green)}button.gold{background:var(--gold);color:#2d281f}button:disabled{opacity:.45;cursor:not-allowed}
 main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
-input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
 .modal{position:fixed;inset:0;background:#101b14a8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:8}.modal.show{display:flex}.modalbox{background:var(--paper);border:1px solid #ffffff80;border-radius:22px;padding:25px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0003}.modalbox h2{font-family:Georgia,serif;color:var(--green);margin:0}.modalbox>*{margin-bottom:11px}.modalbox .muted{font-size:12px}.modalbox .tabs{width:100%}.modalbox .tabs button{flex:1}.modalbox>button[onclick="googleSignIn()"]{background:#fff;color:#27332a;border:1px solid var(--line)}#recaptcha-container{overflow:hidden}.status{line-height:1.4}
 
 /* Account dropdown and settings */
@@ -36,6 +36,19 @@ input[type=text],input[type=email],input[type=password],input[type=tel],select,t
 .account-detail span{color:var(--muted)}
 .account-detail strong{text-align:right;color:#304637;overflow-wrap:anywhere}
 .logout-button{background:#a84438}
+
+/* Liturgical background picker */
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px;margin:14px 0 16px}
+.bg-option{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#f8f9f4;color:var(--ink);border:1.5px solid var(--line);border-radius:15px;padding:11px 12px;box-shadow:none}
+.bg-option:hover{background:#f1f4ec;border-color:#b8c7b8;box-shadow:none}
+.bg-option.active{border-color:var(--green);background:#eef4ec;box-shadow:inset 0 0 0 1px var(--green)}
+.bg-swatches{display:flex;flex:0 0 auto;border-radius:9px;overflow:hidden;border:1px solid rgba(0,0,0,.14)}
+.bg-swatches span{width:15px;height:32px;display:block}
+.bg-meta{min-width:0;flex:1}
+.bg-name{display:block;font-size:13px;font-weight:800;color:#223529;line-height:1.25}
+.bg-codes{display:block;font-size:11px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bg-check{font-size:13px;color:var(--green);font-weight:900}
+
 @media(max-width:760px){.settings-card{padding:18px}.settings-grid{grid-template-columns:1fr}.full-field{grid-column:auto}}
 
 @media(max-width:760px){header{padding:12px 15px;align-items:flex-start}.brand{font-size:19px}nav{justify-content:flex-end}nav button{font-size:12px;padding:9px 10px}.span8,.span4,.span6{grid-column:span 12}main{margin:19px auto;padding:0 13px}.hero{padding:27px 23px;border-radius:20px}.hero:after{right:-15px;font-size:150px}.card{padding:19px;border-radius:17px}.card h2{font-size:21px}.books{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}.timer{font-size:48px}.chatlog{height:230px}}
@@ -177,7 +190,16 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
     </section>
   </section>
   <section id="page-settings" class="page">
-    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your profile and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your profile, background theme, and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="settings-card">
+      <div class="row space"><h2>Backgrounds</h2><span class="muted" id="activeBackgroundLabel">Default</span></div>
+      <p class="muted">Choose a liturgical season background for the app.</p>
+      <div class="bg-grid" id="backgroundGrid"></div>
+      <div class="row space">
+        <span class="status" id="backgroundStatus" aria-live="polite"></span>
+        <button class="secondary" onclick="resetBackgroundTheme()">Reset to default</button>
+      </div>
+    </div>
     <div class="settings-card"><h2>Personal information</h2><p class="muted">These details are saved to your Jesus Bible App account.</p>
       <div class="settings-grid">
         <label>Gender<select id="profileGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option><option>Other</option></select></label>
@@ -238,6 +260,111 @@ try {
   app=initializeApp(firebaseConfig); auth=getAuth(app); database=getDatabase(app); const analytics=getAnalytics(app); firebaseReady=true;
   onAuthStateChanged(auth, async user=>{currentUser=user; updateAccount(); if(user) await loadCloudProgress();});
 } catch(e) { console.info("Firebase not configured yet. Local mode enabled."); }
+
+const liturgicalBackgrounds = [
+  { id:"default", name:"Default (Sage & Cream)", colors:["#F6F5EF","#E8EEE5","#234B38"] },
+  { id:"advent", name:"Advent", colors:["#162A72","#00216F","#2E1161"] },
+  { id:"christmas", name:"Christmas", colors:["#FFFFFF","#F7F4EC","#D4AF37"] },
+  { id:"ash-wednesday", name:"Ash Wednesday", colors:["#7D287D","#4A3B5C","#000000"] },
+  { id:"lent", name:"Lent", colors:["#7D287D","#4A3B5C"] },
+  { id:"palm-sunday", name:"Palm Sunday", colors:["#C62D25","#D80707","#186420","#D4AF37"] },
+  { id:"maundy-thursday", name:"Maundy (Holy) Thursday", colors:["#FFFFFF","#7D287D","#C62D25"] },
+  { id:"good-friday", name:"Good Friday", colors:["#C62D25","#000000","#7D287D"] },
+  { id:"easter", name:"Easter", colors:["#FFFFFF","#D4AF37"] },
+  { id:"pentecost", name:"Pentecost", colors:["#C62D25","#FF0000"] },
+  { id:"trinity-sunday", name:"Trinity Sunday", colors:["#FFFFFF","#D4AF37"] },
+  { id:"reformation-sunday", name:"Reformation Sunday", colors:["#C62D25","#FF0000"] },
+  { id:"all-saints-day", name:"All Saints Day", colors:["#FFFFFF","#D4AF37","#C62D25","#7D287D"] },
+  { id:"last-day-of-church-year", name:"Last Day of Church Year", colors:["#FFFFFF","#D4AF37","#FFD700"] },
+  { id:"thanksgiving", name:"Thanksgiving", colors:["#D4AF37","#C62D25","#186420","#7D287D","#B78C55"] }
+];
+
+function buildBackgroundCss(theme){
+  if(!theme || theme.id==="default"){
+    return {
+      bg:"#f6f5ef",
+      glow:"#e8eee5",
+      bodyBg:"radial-gradient(ellipse at 8% 0%,#e8eee5 0,transparent 34%),#f6f5ef"
+    };
+  }
+  const c=theme.colors;
+  if(c.length===2){
+    return {
+      bg:c[0],
+      glow:c[1],
+      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 100%)`
+    };
+  }
+  if(c.length===3){
+    return {
+      bg:c[0],
+      glow:c[1],
+      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 52%,${c[2]} 100%)`
+    };
+  }
+  if(c.length===4){
+    return {
+      bg:c[0],
+      glow:c[1],
+      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 34%,${c[2]} 68%,${c[3]} 100%)`
+    };
+  }
+  return {
+    bg:c[0],
+    glow:c[1],
+    bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 25%,${c[2]} 50%,${c[3]} 75%,${c[4]} 100%)`
+  };
+}
+
+let selectedBackgroundId=localStorage.getItem("jesusBibleAppBackground")||"default";
+
+function renderBackgroundGrid(){
+  const grid=document.getElementById("backgroundGrid");
+  if(!grid)return;
+  grid.innerHTML=liturgicalBackgrounds.map(t=>{
+    const active=t.id===selectedBackgroundId;
+    const swatches=t.colors.map(hex=>`<span style="background:${hex}"></span>`).join("");
+    return `<button type="button" class="bg-option ${active?"active":""}" data-bg="${t.id}" aria-pressed="${active}">
+      <span class="bg-swatches">${swatches}</span>
+      <span class="bg-meta">
+        <span class="bg-name">${escapeHTML(t.name)}</span>
+        <span class="bg-codes">${escapeHTML(t.colors.join(", "))}</span>
+      </span>
+      <span class="bg-check">${active?"✓":""}</span>
+    </button>`;
+  }).join("");
+  grid.querySelectorAll(".bg-option").forEach(btn=>{
+    btn.addEventListener("click",()=>applyBackgroundTheme(btn.dataset.bg,true));
+  });
+}
+
+async function applyBackgroundTheme(id,sync=false){
+  const theme=liturgicalBackgrounds.find(t=>t.id===id)||liturgicalBackgrounds[0];
+  selectedBackgroundId=theme.id;
+  localStorage.setItem("jesusBibleAppBackground",theme.id);
+  const css=buildBackgroundCss(theme);
+  document.documentElement.style.setProperty("--bg",css.bg);
+  document.documentElement.style.setProperty("--bg-glow",css.glow);
+  document.body.style.background=css.bodyBg;
+  document.body.style.backgroundAttachment="fixed";
+  const label=document.getElementById("activeBackgroundLabel");
+  if(label)label.textContent=theme.name;
+  renderBackgroundGrid();
+  const status=document.getElementById("backgroundStatus");
+  if(status&&sync){
+    status.textContent=`Background set to ${theme.name}.`;
+    if(currentUser&&database){
+      try{
+        await update(ref(database,`users/${currentUser.uid}/preferences`),{background:theme.id});
+        status.textContent=`Background set to ${theme.name} and synced to your account.`;
+      }catch(e){
+        console.warn("Background sync failed",e);
+      }
+    }
+  }
+}
+
+window.resetBackgroundTheme=()=>applyBackgroundTheme("default",true);
 
 const oldBooks = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"];
 const newBooks = ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
@@ -313,6 +440,7 @@ document.addEventListener("click",e=>{const wrap=document.querySelector(".user-m
 window.openSettings=async()=>{
  document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");
  if(currentUser&&database){document.getElementById("settingsStatus").textContent="Loading profile…";try{const snap=await get(ref(database,`users/${currentUser.uid}/profile`));accountProfile=snap.exists()?snap.val():{};}catch(e){accountProfile={};document.getElementById("settingsStatus").textContent="Could not load saved profile details. You can still edit them.";}}
+ renderBackgroundGrid();
  updateAccount();showPage("settings");
 };
 window.saveProfileSettings=async()=>{
@@ -397,9 +525,9 @@ window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Fi
 window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
 window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
 async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-document.getElementById("timer").textContent="60:00";renderBooks();renderProgress();updateAccount();
+document.getElementById("timer").textContent="60:00";applyBackgroundTheme(selectedBackgroundId,false);renderBooks();renderProgress();updateAccount();
 </script>
 </body>
 </html>
