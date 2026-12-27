@@ -8,78 +8,160 @@
 :root{--bg:#f6f5ef;--paper:#fffefa;--ink:#202b25;--muted:#778078;--green:#234b38;--green2:#37664b;--mint:#e9f0e8;--gold:#d6ad69;--line:#e7e8df;--shadow:0 14px 38px rgba(35,55,42,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#e8eee5 0,transparent 34%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:4;background:rgba(31,68,49,.96);backdrop-filter:blur(14px);color:white;padding:13px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 22px #172d201c}.brand{font-size:21px;font-weight:850;letter-spacing:-.5px}.brand span{color:#e8c98f}nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s}button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #1b38251b}button:active{transform:translateY(0)}button.secondary{background:#edf2ec;color:var(--green)}button.gold{background:var(--gold);color:#2d281f}button:disabled{opacity:.45;cursor:not-allowed}
-main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"âœ¦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
 input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
 .modal{position:fixed;inset:0;background:#101b14a8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:8}.modal.show{display:flex}.modalbox{background:var(--paper);border:1px solid #ffffff80;border-radius:22px;padding:25px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0003}.modalbox h2{font-family:Georgia,serif;color:var(--green);margin:0}.modalbox>*{margin-bottom:11px}.modalbox .muted{font-size:12px}.modalbox .tabs{width:100%}.modalbox .tabs button{flex:1}.modalbox>button[onclick="googleSignIn()"]{background:#fff;color:#27332a;border:1px solid var(--line)}#recaptcha-container{overflow:hidden}.status{line-height:1.4}
 @media(max-width:760px){header{padding:12px 15px;align-items:flex-start}.brand{font-size:19px}nav{justify-content:flex-end}nav button{font-size:12px;padding:9px 10px}.span8,.span4,.span6{grid-column:span 12}main{margin:19px auto;padding:0 13px}.hero{padding:27px 23px;border-radius:20px}.hero:after{right:-15px;font-size:150px}.card{padding:19px;border-radius:17px}.card h2{font-size:21px}.books{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}.timer{font-size:48px}.chatlog{height:230px}}
 @media(max-width:390px){header{display:block}.brand{margin-bottom:9px}nav{justify-content:flex-start}.tabs{width:100%}.tab{flex:1;padding:8px 9px;font-size:13px}.books{gap:7px}.book{padding:10px;font-size:13px}}
+
+/* Dashboard and app-style navigation */
+.page{display:none;animation:pageIn .22s ease}.page.active{display:block}
+@keyframes pageIn{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-size:13px;font-weight:700}
+.header-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e7c98f;color:#244532;font-weight:900}
+.dashboard-hero{display:grid;grid-template-columns:1.4fr .8fr;gap:20px;align-items:center;background:linear-gradient(120deg,#1d4431,#37684a 65%,#688568);color:#fff;border-radius:27px;padding:clamp(25px,5vw,44px);box-shadow:var(--shadow);margin-bottom:19px;overflow:hidden;position:relative}
+.dashboard-hero:after{content:"✦";position:absolute;right:4%;top:-55px;font-size:230px;color:#ffffff0b;pointer-events:none}
+.dashboard-hero h1{font:600 clamp(30px,4vw,44px)/1.1 Georgia,serif;margin:8px 0 12px;letter-spacing:-.8px}
+.dashboard-hero p{color:#e4eee5;margin:0;max-width:560px}
+.welcome-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#edcf95;font-weight:850}
+.profile-panel{position:relative;z-index:1;background:#ffffff15;border:1px solid #ffffff2c;border-radius:20px;padding:19px;backdrop-filter:blur(6px)}
+.profile-name{font-size:21px;font-weight:850;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.milestone-badge{display:inline-flex;align-items:center;gap:5px;background:#f6e9ce;color:#503d20;border-radius:99px;padding:5px 10px;font-size:13px;font-weight:850;white-space:nowrap}
+.profile-sub{font-size:12px;color:#e5eee5;margin-top:5px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.stat-tile{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}
+.stat-icon{font-size:20px}.stat-number{font-size:25px;font-weight:900;color:var(--green);line-height:1.2;margin-top:6px}.stat-label{font-size:12px;color:var(--muted);font-weight:650}
+.section-heading{font:600 24px Georgia,serif;color:#263b2d;margin:5px 0 13px}
+.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.menu-card{min-height:145px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border-radius:18px;background:#fffefa;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.menu-card:hover{background:#f3f6ef;border-color:#b9cbb8}
+.menu-emoji{font-size:28px}.menu-title{font:700 17px Georgia,serif;color:var(--green)}.menu-caption{font-size:11px;color:var(--muted);font-weight:500}
+.page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:3px 0 17px}
+.back-button{background:#eaf0e8;color:var(--green)}
+.reward-card{background:linear-gradient(120deg,#fffaf0,#f4eddd);border:1px solid #eadcc0;border-radius:18px;padding:18px;margin-top:17px}
+.reward-track{height:9px;background:#e9dfcc;border-radius:20px;overflow:hidden;margin:10px 0}.reward-track div{height:100%;background:linear-gradient(90deg,#c49a55,#e6c98f);width:0}
+.reward-history{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.reward-chip{background:#fff;border:1px solid #e6dac3;padding:6px 9px;border-radius:99px;font-size:12px}
+@media(max-width:780px){.dashboard-hero{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header nav button{padding:9px 11px;font-size:12px}}
+@media(max-width:420px){.stats-grid{gap:9px}.stat-tile{padding:13px}.menu-card{min-height:132px;padding:14px}}
+
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">âœ¦ <span>Bible</span> Study</div>
-  <nav><button class="secondary" onclick="scrollToSection('library')">Bible Library</button><button class="secondary" onclick="scrollToSection('challenge')">Daily Challenge</button><button onclick="openAuth()">Sign in / Create account</button></nav>
+  <div class="brand" onclick="showPage('home')" style="cursor:pointer">✦ <span>Bible</span> Study</div>
+  <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
+  <div class="header-user"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span></div>
 </header>
 <main>
-<section class="hero">
-  <div class="eyebrow">A daily moment in the Word</div>
-  <h1>Grow in faith, one day at a time.</h1>
-  <p>Read Scripture, build a daily habit, and find encouragement for your walk with God.</p>
-</section>
-<div class="grid">
-  <section class="card span8" id="challenge">
-    <div class="row space"><h2>Today's challenge</h2><span class="muted" id="todayLabel"></span></div>
-    <p><b>Spend one hour reading the Bible.</b> Take your time, reflect on what you read, and write down what stands out.</p>
-    <div class="timer" id="timer">60:00</div>
-    <div class="progress"><div id="timerBar"></div></div>
-    <div class="row"><button id="timerStart" onclick="startTimer()">Start reading</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button></div>
-    <p class="muted" id="timerMessage">Your timer records active reading time on this device. Sign in to sync completed progress.</p>
-  </section>
-  <section class="card span4">
-    <h2>Your study progress</h2>
-    <div class="row space"><span class="muted">Today's reading</span><b id="todayProgress">0 / 60 min</b></div>
-    <div class="progress"><div id="dailyBar"></div></div>
-    <div class="row space"><span class="muted">Challenges completed</span><b id="completedCount">0</b></div>
-    <div class="row space"><span class="muted">Current streak</span><b id="streakCount">0 days</b></div>
-    <p class="muted" id="accountStatus">Not signed in â€” progress is saved on this device.</p>
-  </section>
-  <section class="card span12" id="library">
-    <div class="row space"><h2>Bible library</h2><span class="muted">66 books Â· King James Version</span></div>
-    <input class="search" id="bookSearch" type="text" placeholder="Search for a Bible book..." oninput="renderBooks()">
-    <div class="tabs"><button class="tab active" id="oldTab" onclick="setTestament('Old Testament')">Old Testament</button><button class="tab" id="newTab" onclick="setTestament('New Testament')">New Testament</button></div>
-    <div class="books" id="books"></div>
-    <div id="readerPanel" style="margin-top:20px;display:none">
-      <div class="row space"><h2 id="readerTitle">Select a book</h2><select id="chapterSelect" style="max-width:130px" onchange="loadChapter()"></select></div>
-      <div class="reader" id="reader"><p class="muted">Choose a book and chapter to begin reading.</p></div>
-      <p class="muted" id="readerStatus"></p>
+  <section id="page-home" class="page active">
+    <div class="dashboard-hero">
+      <div>
+        <div class="welcome-kicker">Your daily walk with Scripture</div>
+        <h1>Welcome back,<br><span id="welcomeName">Friend</span>.</h1>
+        <p>A little time in the Word can make a meaningful difference. Keep showing up, keep growing, and celebrate every step.</p>
+      </div>
+      <div class="profile-panel">
+        <div class="profile-name"><span id="homeUsername">Guest</span><span id="homeBadge" class="milestone-badge" style="display:none"></span></div>
+        <div class="profile-sub" id="profileSubtitle">Your Bible journey starts here.</div>
+        <div class="profile-sub" id="rewardNextText">Read consistently to earn your first monthly badge.</div>
+        <button class="gold" style="margin-top:13px" onclick="openAuth()">Sign in / Create account</button>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-tile"><div class="stat-icon">📖</div><div class="stat-number" id="homeMinutes">0</div><div class="stat-label">Minutes read today</div></div>
+      <div class="stat-tile"><div class="stat-icon">🔥</div><div class="stat-number" id="homeStreak">0</div><div class="stat-label">Day reading streak</div></div>
+      <div class="stat-tile"><div class="stat-icon">🏆</div><div class="stat-number" id="homeChallenges">0</div><div class="stat-label">Challenges completed</div></div>
+      <div class="stat-tile"><div class="stat-icon">✨</div><div class="stat-number" id="homeMonths">0</div><div class="stat-label">Monthly badges earned</div></div>
+    </div>
+    <h2 class="section-heading">Where would you like to go?</h2>
+    <div class="menu-grid">
+      <button class="menu-card" onclick="showPage('daily')"><span class="menu-emoji">🎯</span><span><span class="menu-title">Daily Challenge</span><br><span class="menu-caption">Today's one-hour goal & rewards</span></span></button>
+      <button class="menu-card" onclick="showPage('chat')"><span class="menu-emoji">💬</span><span><span class="menu-title">Bible Chat</span><br><span class="menu-caption">Find verses and encouragement</span></span></button>
+      <button class="menu-card" onclick="openTestament('Old Testament')"><span class="menu-emoji">📜</span><span><span class="menu-title">Old Testament</span><br><span class="menu-caption">Explore all 39 books</span></span></button>
+      <button class="menu-card" onclick="openTestament('New Testament')"><span class="menu-emoji">✝️</span><span><span class="menu-title">New Testament</span><br><span class="menu-caption">Explore all 27 books</span></span></button>
+    </div>
+    <div class="reward-card">
+      <div class="row space"><strong>Monthly reading reward</strong><span id="rewardProgressLabel" class="muted">0 / 30 days</span></div>
+      <div class="reward-track"><div id="rewardProgressBar"></div></div>
+      <div class="muted" id="rewardProgressHint">Read for 30 consecutive days to unlock your first badge.</div>
+      <div class="reward-history" id="rewardHistory"></div>
     </div>
   </section>
-  <section class="card span6">
-    <h2>Ask Bible Guide</h2>
-    <p class="muted">Ask for a verse, encouragement, or a passage to study. This starter guide uses curated Scripture suggestions, not a live AI service.</p>
-    <div class="chatlog" id="chatlog"><div class="bubble bot">Hello! What would you like guidance with today? Try â€œGive me a Bible verse to go with my dayâ€ or â€œI need encouragement.â€</div></div>
-    <div class="chatrow"><input id="chatInput" type="text" placeholder="Ask for a Bible verse or suggestion..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+
+  <section id="page-daily" class="page">
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Build a steady habit</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Daily Challenge</h1><div class="muted">One hour with the Bible, one day at a time.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="grid">
+      <section class="card span8" id="challenge">
+        <div class="row space"><h2>Today's challenge</h2><span id="todayLabel"></span></div>
+        <p><b>Spend one hour reading the Bible.</b> Take your time, reflect on what you read, and write down what stands out.</p>
+        <div class="timer" id="timer">60:00</div>
+        <div class="progress"><div id="timerBar"></div></div>
+        <div class="row"><button id="timerStart" onclick="startTimer()">Start reading</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button></div>
+        <p class="muted" id="timerMessage">Your active reading time is saved. Sign in to sync progress across devices.</p>
+      </section>
+      <section class="card span4">
+        <h2>Your study progress</h2>
+        <div class="row space"><span class="muted">Today's reading</span><b id="todayProgress">0 / 60 min</b></div>
+        <div class="progress"><div id="dailyBar"></div></div>
+        <div class="row space"><span class="muted">Challenges completed</span><b id="completedCount">0</b></div>
+        <div class="row space"><span class="muted">Current streak</span><b id="streakCount">0 days</b></div>
+        <p class="muted" id="accountStatus">Not signed in — progress is saved on this device.</p>
+      </section>
+      <section class="card span12">
+        <div class="row space"><h2>Monthly rewards</h2><span class="muted">Keep your daily reading streak alive</span></div>
+        <p class="muted">Every 30 consecutive days of reading unlocks a new badge beside your username. Your badge level keeps growing as you continue.</p>
+        <div class="reward-track"><div id="dailyRewardBar"></div></div>
+        <div class="row space"><b id="dailyRewardTitle">First badge: ✨</b><span id="dailyRewardCount" class="muted">0 / 30 days</span></div>
+        <div id="dailyRewardList" class="reward-history"></div>
+      </section>
+    </div>
   </section>
-  <section class="card span6">
-    <h2>Reflection notes</h2>
-    <p class="muted">Write down a thought, prayer, or lesson from today's reading. Notes are stored on this device.</p>
-    <textarea id="notes" rows="7" placeholder="What stood out to you in Scripture today?"></textarea>
-    <div class="row space"><span class="status" id="notesStatus"></span><button onclick="saveNotes()">Save notes</button></div>
+
+  <section id="page-chat" class="page">
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Ask, reflect, and discover</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Bible Chat</h1><div class="muted">Get a Scripture suggestion for what you're going through.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="grid">
+      <section class="card span6">
+        <h2>Talk with Bible Guide</h2>
+        <p class="muted">Try “Give me a Bible verse to go with my day” or “I need encouragement.”</p>
+        <div class="chatlog" id="chatlog"><div class="bubble bot">Hello! What would you like guidance with today? Ask for a verse, encouragement, or a passage to study.</div></div>
+        <div class="chatrow"><input id="chatInput" type="text" placeholder="Ask for a Bible verse or suggestion..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+      </section>
+      <section class="card span6">
+        <h2>Reflection notes</h2>
+        <p class="muted">Write down a thought, prayer, or lesson from today's reading.</p>
+        <textarea id="notes" rows="8" placeholder="What stood out to you in Scripture today?"></textarea>
+        <div class="row space"><span class="status" id="notesStatus"></span><button onclick="saveNotes()">Save notes</button></div>
+      </section>
+    </div>
   </section>
-</div>
+
+  <section id="page-bible" class="page">
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">The 66 books of Scripture</div><h1 class="section-heading" id="biblePageTitle" style="font-size:30px;margin:3px 0">Old Testament</h1><div class="muted">Search for a book, choose a chapter, and start reading.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <section class="card">
+      <div class="row space"><h2>Bible library</h2><span class="muted">King James Version</span></div>
+      <input class="search" id="bookSearch" type="text" placeholder="Search for a Bible book..." oninput="renderBooks()">
+      <div class="tabs"><button class="tab active" id="oldTab" onclick="setTestament('Old Testament')">Old Testament</button><button class="tab" id="newTab" onclick="setTestament('New Testament')">New Testament</button></div>
+      <div class="books" id="books"></div>
+      <div id="readerPanel" style="margin-top:20px;display:none">
+        <div class="row space"><h2 id="readerTitle">Select a book</h2><select id="chapterSelect" style="max-width:150px" onchange="loadChapter()"></select></div>
+        <div class="reader" id="reader"><p class="muted">Choose a book and chapter to begin reading.</p></div>
+        <p class="muted" id="readerStatus"></p>
+      </div>
+    </section>
+  </section>
 </main>
-<footer>â€œYour word is a lamp to my feet and a light to my path.â€ â€” Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
+<footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
 
 <div class="modal" id="authModal">
  <div class="modalbox">
-  <div class="row space"><h2>Welcome to Bible Study</h2><button class="secondary" onclick="closeAuth()">âœ•</button></div>
+  <div class="row space"><h2>Welcome to Bible Study</h2><button class="secondary" onclick="closeAuth()">✕</button></div>
   <div class="tabs"><button class="tab active" id="signInTab" onclick="authMode('signin')">Sign in</button><button class="tab" id="signUpTab" onclick="authMode('signup')">Create account</button></div>
   <button style="width:100%" onclick="googleSignIn()">Continue with Google</button>
-  <div style="text-align:center" class="muted">â€” or use email â€”</div>
+  <div style="text-align:center" class="muted">— or use email —</div>
   <input id="authEmail" type="email" placeholder="Email address">
   <input id="authPassword" type="password" placeholder="Password (at least 6 characters)">
   <button style="width:100%" onclick="emailAuth()">Continue with email</button>
-  <div style="text-align:center" class="muted">â€” or use phone â€”</div>
+  <div style="text-align:center" class="muted">— or use phone —</div>
   <input id="authPhone" type="tel" placeholder="Phone number, e.g. +1 555 123 4567">
   <div id="recaptcha-container"></div>
   <button class="secondary" style="width:100%" onclick="sendPhoneCode()">Send verification code</button>
@@ -123,34 +205,81 @@ const chapterCounts = {"Genesis":50,"Exodus":40,"Leviticus":27,"Numbers":36,"Deu
 let testament="Old Testament", selectedBook="", timerSeconds=3600, timerInterval=null;
 const todayKey=()=>new Date().toISOString().slice(0,10);
 let progress=JSON.parse(localStorage.getItem("bibleStudyProgress")||'{"days":{},"completed":0,"streak":0}');
+if(!Array.isArray(progress.studyDates))progress.studyDates=[];
+function currentReadingStreak(){
+ const dates=new Set(progress.studyDates||[]);let cursor=new Date();cursor.setHours(0,0,0,0);
+ const today=todayKey(), yesterday=new Date(cursor);yesterday.setDate(yesterday.getDate()-1);
+ if(!dates.has(today)&&!dates.has(yesterday.toISOString().slice(0,10)))return 0;
+ if(!dates.has(today))cursor=yesterday;
+ let count=0;
+ while(dates.has(cursor.toISOString().slice(0,10))){count++;cursor.setDate(cursor.getDate()-1);}
+ return count;
+}
+function rewardMonth(){return Math.floor(currentReadingStreak()/30);}
+const rewardEmojis=["✨","😳","😁","😁","👌","🌟","🔥","👑","💎","🏆","🌈","💫"];
+function emojiForMonth(n){return rewardEmojis[(Math.max(1,n)-1)%rewardEmojis.length];}
 function persist(){localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();if(currentUser)saveCloudProgress();}
+function renderRewards(){
+ const streak=currentReadingStreak(), months=rewardMonth(), remainder=streak%30, nextMonth=months+1, badge=months?`${emojiForMonth(months)} ${months} month${months===1?"":"s"}`:"";
+ const badgeEl=document.getElementById("homeBadge");badgeEl.textContent=badge;badgeEl.style.display=months?"inline-flex":"none";
+ document.getElementById("homeMonths").textContent=months;
+ document.getElementById("rewardProgressLabel").textContent=`${remainder} / 30 days`;
+ document.getElementById("rewardProgressBar").style.width=(remainder/30*100)+"%";
+ document.getElementById("rewardProgressHint").textContent=months?`${30-remainder} more consecutive reading day${30-remainder===1?"":"s"} until your ${nextMonth}${ordinalSuffix(nextMonth)} monthly badge.`:"Read for 30 consecutive days to unlock your first badge.";
+ document.getElementById("rewardNextText").textContent=months?`${30-remainder} days until your next monthly reward.`:"Your first badge unlocks after 30 consecutive reading days.";
+ document.getElementById("dailyRewardBar").style.width=(remainder/30*100)+"%";
+ document.getElementById("dailyRewardCount").textContent=`${remainder} / 30 days`;
+ document.getElementById("dailyRewardTitle").textContent=months?`Next badge: ${emojiForMonth(nextMonth)} ${nextMonth}${ordinalSuffix(nextMonth)} month`:"First badge: ✨";
+ const chips=Array.from({length:months},(_,i)=>`<span class="reward-chip">${emojiForMonth(i+1)} ${i+1}${ordinalSuffix(i+1)} month</span>`);
+ document.getElementById("rewardHistory").innerHTML=chips.length?chips.join(""):'<span class="reward-chip">🔒 First badge at 30 days</span>';
+ document.getElementById("dailyRewardList").innerHTML=chips.length?chips.join(""):'<span class="reward-chip">🔒 30 days — ✨</span>';
+}
+function ordinalSuffix(n){const j=n%10,k=n%100;return j===1&&k!==11?"st":j===2&&k!==12?"nd":j===3&&k!==13?"rd":"th";}
 function renderProgress(){
- const seconds=progress.days[todayKey()]||0, mins=Math.floor(seconds/60);
+ const seconds=progress.days[todayKey()]||0, mins=Math.floor(seconds/60), streak=currentReadingStreak();
  document.getElementById("todayProgress").textContent=Math.min(60,mins)+" / 60 min";
  document.getElementById("dailyBar").style.width=Math.min(100,seconds/3600*100)+"%";
  document.getElementById("completedCount").textContent=progress.completed||0;
- document.getElementById("streakCount").textContent=(progress.streak||0)+" days";
+ document.getElementById("streakCount").textContent=streak+" days";
+ document.getElementById("homeMinutes").textContent=mins;
+ document.getElementById("homeStreak").textContent=streak;
+ document.getElementById("homeChallenges").textContent=progress.completed||0;
+ renderRewards();
 }
-function updateAccount(){document.getElementById("accountStatus").textContent=currentUser?"Signed in: "+(currentUser.displayName||currentUser.email||currentUser.phoneNumber||"account")+" Â· progress sync enabled":"Not signed in â€” progress is saved on this device.";}
+function updateAccount(){
+ const name=currentUser?(currentUser.displayName||currentUser.email?.split("@")[0]||currentUser.phoneNumber||"Reader"):"Guest";
+ document.getElementById("accountStatus").textContent=currentUser?"Signed in: "+name+" · progress sync enabled":"Not signed in — progress is saved on this device.";
+ document.getElementById("homeUsername").textContent=name;document.getElementById("welcomeName").textContent=name;
+ document.getElementById("headerUser").textContent=name;document.getElementById("headerAvatar").textContent=(name[0]||"G").toUpperCase();
+ document.getElementById("profileSubtitle").textContent=currentUser?"Your reading journey is syncing to your account.":"Sign in to keep your progress when you switch devices.";
+ document.getElementById("homeBadge").textContent=rewardMonth()?`${emojiForMonth(rewardMonth())} ${rewardMonth()} month${rewardMonth()===1?"":"s"}`:"";
+ document.getElementById("homeBadge").style.display=rewardMonth()?"inline-flex":"none";
+ document.getElementById("headerBadge").textContent=rewardMonth()?emojiForMonth(rewardMonth()):"";
+}
+window.showPage=id=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+window.openTestament=t=>{setTestament(t);document.getElementById("bookSearch").value="";renderBooks();showPage("bible");};
 window.scrollToSection=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
-window.setTestament=t=>{testament=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
+window.setTestament=t=>{testament=t;document.getElementById("biblePageTitle").textContent=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
 window.renderBooks=()=>{const q=document.getElementById("bookSearch").value.toLowerCase();const list=testament==="Old Testament"?oldBooks:newBooks;document.getElementById("books").innerHTML=list.filter(b=>b.toLowerCase().includes(q)).map(b=>`<button class="book ${selectedBook===b?'active':''}" data-book="${b.replaceAll('"','&quot;')}">${b}<small>${chapterCounts[b]} chapters</small></button>`).join("");document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>selectBook(el.dataset.book)));};
 function selectBook(book){selectedBook=book;document.getElementById("readerPanel").style.display="block";document.getElementById("readerTitle").textContent=book;const s=document.getElementById("chapterSelect");s.innerHTML=Array.from({length:chapterCounts[book]},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join("");renderBooks();loadChapter();}
-async function loadChapter(){if(!selectedBook)return;const chapter=document.getElementById("chapterSelect").value;const reader=document.getElementById("reader");reader.textContent="Loading Scriptureâ€¦";document.getElementById("readerStatus").textContent="King James Version Â· Bible text provided by bible-api.com";try{const ref=encodeURIComponent(selectedBook+" "+chapter);const r=await fetch("https://bible-api.com/"+ref+"?translation=kjv");if(!r.ok)throw new Error("Could not load passage");const data=await r.json();reader.innerHTML=data.verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");}catch(e){reader.textContent="Unable to load this chapter right now. Please check your internet connection and try again.";}}
+async function loadChapter(){if(!selectedBook)return;const chapter=document.getElementById("chapterSelect").value;const reader=document.getElementById("reader");reader.textContent="Loading Scripture…";document.getElementById("readerStatus").textContent="King James Version · Bible text provided by bible-api.com";try{const ref=encodeURIComponent(selectedBook+" "+chapter);const r=await fetch("https://bible-api.com/"+ref+"?translation=kjv");if(!r.ok)throw new Error("Could not load passage");const data=await r.json();reader.innerHTML=data.verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");}catch(e){reader.textContent="Unable to load this chapter right now. Please check your internet connection and try again.";}}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();if(timerSeconds===0){pauseTimer();if(!progress.days[todayKey()+"_done"]){progress.days[todayKey()+"_done"]=true;progress.completed=(progress.completed||0)+1;progress.streak=(progress.streak||0)+1;}persist();document.getElementById("timerMessage").textContent="Challenge complete! Great job spending an hour in Scripture.";alert("Daily Bible reading challenge completed!");}},1000);document.getElementById("timerStart").textContent="Readingâ€¦";};
+window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;if(progress.days[todayKey()]>=3600&&!progress.studyDates.includes(todayKey()))progress.studyDates.push(todayKey());document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();if(timerSeconds===0){pauseTimer();if(!progress.days[todayKey()+"_done"]){progress.days[todayKey()+"_done"]=true;progress.completed=(progress.completed||0)+1;progress.streak=currentReadingStreak();}persist();document.getElementById("timerMessage").textContent="Challenge complete! Great job spending an hour in Scripture.";alert("Daily Bible reading challenge completed!");}},1000);document.getElementById("timerStart").textContent="Reading…";};
 window.pauseTimer=()=>{clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStart").textContent="Resume reading";persist();};
 window.resetTimer=()=>{pauseTimer();timerSeconds=3600;document.getElementById("timer").textContent="60:00";document.getElementById("timerBar").style.width="0%";document.getElementById("timerMessage").textContent="Timer reset. Start whenever you're ready.";};
 const suggestions=[
  {keys:["day","today","morning","start"],verse:"Psalm 118:24",text:"This is the day which the LORD hath made; we will rejoice and be glad in it.",tip:"Begin today with gratitude. Consider writing down one thing you are thankful for."},
  {keys:["anxious","anxiety","worry","stress","afraid"],verse:"Philippians 4:6-7",text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",tip:"Read Philippians 4 and take a moment to pray about what is weighing on you."},
  {keys:["sad","lonely","hope","hard","encouragement"],verse:"Isaiah 41:10",text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee.",tip:"Read Isaiah 41 and reflect on the promise of God's presence."},
- {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.",tip:"Study Ephesians 4:25â€“32 and think about one practical way to show kindness."},
+ {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.",tip:"Study Ephesians 4:25–32 and think about one practical way to show kindness."},
  {keys:["love","friend","relationship"],verse:"1 Corinthians 13:4",text:"Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up.",tip:"Read 1 Corinthians 13 and reflect on what patient, generous love looks like."},
  {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
  {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is the substance of things hoped for, the evidence of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
 ];
-window.sendChat=()=>{const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;addBubble(q,"user");input.value="";const lower=q.toLowerCase();let s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));if(!s)s={verse:"Proverbs 16:3",text:"Commit thy works unto the LORD, and thy thoughts shall be established.",tip:"A good place to begin is the Gospel of John. Read a chapter, note what you learn about Jesus, and write down a question to explore."};setTimeout(()=>addBubble(`Here is a passage to consider:\n\n${s.verse} (KJV)\nâ€œ${s.text}â€\n\nStudy suggestion: ${s.tip}\n\nWould you like to read this passage in the Bible Library?`,"bot"),180);};
+window.sendChat=()=>{const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;addBubble(q,"user");input.value="";const lower=q.toLowerCase();let s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));if(!s)s={verse:"Proverbs 16:3",text:"Commit thy works unto the LORD, and thy thoughts shall be established.",tip:"A good place to begin is the Gospel of John. Read a chapter, note what you learn about Jesus, and write down a question to explore."};setTimeout(()=>addBubble(`Here is a passage to consider:\n\n${s.verse} (KJV)\n“${s.text}”\n\nStudy suggestion: ${s.tip}\n\nWould you like to read this passage in the Bible Library?`,"bot"),180);};
 function addBubble(t,type){const el=document.createElement("div");el.className="bubble "+type;el.textContent=t;const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;}
 window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("bibleStudyNotes",notes);document.getElementById("notesStatus").textContent="Notes saved on this device.";if(currentUser&&database){try{await update(ref(database,`users/${currentUser.uid}`),{notes,updatedAt:new Date().toISOString()});document.getElementById("notesStatus").textContent="Notes saved and synced to your account.";}catch(e){console.warn("Cloud notes save failed",e);document.getElementById("notesStatus").textContent="Saved locally; cloud sync failed. Check database rules.";}}};
 document.getElementById("notes").value=localStorage.getItem("bibleStudyNotes")||"";
