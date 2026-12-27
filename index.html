@@ -22,7 +22,7 @@ input[type=text],input[type=email],input[type=password],input[type=tel],select,t
 .user-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:185px;background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:7px;box-shadow:0 15px 38px #15271930}
 .user-dropdown.open{display:block}
 .user-dropdown button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#263b2d;padding:11px 12px;border-radius:10px}
-.user-dropdown button:hover{background:#edf3eb;box-shadow:none}
+.user-dropdown button:hover{background:#edf2eb;box-shadow:none}
 .user-dropdown .logout-option{color:#a33e32}
 .settings-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:16px;box-shadow:var(--shadow)}
 .settings-card h2{font:600 22px Georgia,serif;color:#263b2d;margin:0 0 7px}
@@ -76,7 +76,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 <header>
   <div class="brand" onclick="showPage('home')" style="cursor:pointer">✦ <span>Bible</span> Study</div>
   <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
-  <div class="user-menu-wrap"><button class="user-menu-trigger" id="userMenuTrigger" onclick="toggleUserMenu()" aria-expanded="false"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span><span class="chevron">▾</span></button><div class="user-dropdown" id="userDropdown"><button onclick="openSettings()">⚙️ <span>Settings</span></button><button class="logout-option" signOutUser()">↪ <span>Logout</span></button></div></div>
+  <div class="user-menu-wrap"><button class="user-menu-trigger" id="userMenuTrigger" onclick="toggleUserMenu()" aria-expanded="false"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span><span class="chevron">▾</span></button><div class="user-dropdown" id="userDropdown"><button onclick="openSettings()">⚙️ <span>Settings</span></button><button class="logout-option" onclick="signOutUser()">↪ <span>Logout</span></button></div></div>
 </header>
 <main>
   <section id="page-home" class="page active">
