@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible Study</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--ink:#252b25;--muted:#73796f;--green:#315b45;--gold:#c49a55;--line:#e7e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px max(20px,calc((100% - 1150px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:#f0d49d}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#fff;font-weight:650}button.secondary{background:#edf1ed;color:var(--green)}button.gold{background:var(--gold);color:#211d15}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1150px;margin:26px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#315b45,#52765a);color:white;border-radius:18px;padding:28px;margin-bottom:20px}.hero h1{font-size:clamp(27px,5vw,40px);margin:0 0 8px}.hero p{margin:0;color:#edf2ec}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 3px 12px #332b1908}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.card h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0}.progress{height:10px;background:#e9e8e1;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--gold);width:0;transition:width .2s}
+input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);outline-color:var(--green)}.search{margin:8px 0 14px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px;max-height:420px;overflow:auto}.book{background:#f7f7f3;color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:600}.book small{display:block;color:var(--muted);font-weight:400}.book.active{border-color:var(--green);background:#edf3ed}.reader{min-height:130px;white-space:pre-wrap}.verse{padding:12px 0;border-bottom:1px solid var(--line)}.verse b{color:var(--green);margin-right:8px}
+.chatlog{height:250px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfbf8;margin-bottom:10px}.bubble{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:90%;white-space:pre-wrap}.bot{background:#edf2ed}.user{background:#e9dfca;margin-left:auto}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.modalbox{background:white;border-radius:16px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto}.modalbox h2{margin-top:0}.modalbox>*{margin-bottom:10px}.status{font-size:13px;color:var(--muted);min-height:18px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{background:#edf1ed;color:var(--green)}.tab.active{background:var(--green);color:white}footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:760px){.span8,.span4{grid-column:span 12}header{padding:15px 18px}.hero{padding:22px}.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ <span>Bible</span> Study</div>
+  <nav><button class="secondary" onclick="scrollToSection('library')">Bible Library</button><button class="secondary" onclick="scrollToSection('challenge')">Daily Challenge</button><button onclick="openAuth()">Sign in / Create account</button></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Grow in faith, one day at a time.</h1>
+  <p>Read Scripture, build a daily habit, and find encouragement for your walk with God.</p>
+</section>
+<div class="grid">
+  <section class="card span8" id="challenge">
+    <div class="row space"><h2>Today's challenge</h2><span class="muted" id="todayLabel"></span></div>
+    <p><b>Spend one hour reading the Bible.</b> Take your time, reflect on what you read, and write down what stands out.</p>
+    <div class="timer" id="timer">60:00</div>
+    <div class="progress"><div id="timerBar"></div></div>
+    <div class="row"><button id="timerStart" onclick="startTimer()">Start reading</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button></div>
+    <p class="muted" id="timerMessage">Your timer records active reading time on this device. Sign in to sync completed progress.</p>
+  </section>
+  <section class="card span4">
+    <h2>Your study progress</h2>
+    <div class="row space"><span class="muted">Today's reading</span><b id="todayProgress">0 / 60 min</b></div>
+    <div class="progress"><div id="dailyBar"></div></div>
+    <div class="row space"><span class="muted">Challenges completed</span><b id="completedCount">0</b></div>
+    <div class="row space"><span class="muted">Current streak</span><b id="streakCount">0 days</b></div>
+    <p class="muted" id="accountStatus">Not signed in — progress is saved on this device.</p>
+  </section>
+  <section class="card span12" id="library">
+    <div class="row space"><h2>Bible library</h2><span class="muted">66 books · King James Version</span></div>
+    <input class="search" id="bookSearch" type="text" placeholder="Search for a Bible book..." oninput="renderBooks()">
+    <div class="tabs"><button class="tab active" id="oldTab" onclick="setTestament('Old Testament')">Old Testament</button><button class="tab" id="newTab" onclick="setTestament('New Testament')">New Testament</button></div>
+    <div class="books" id="books"></div>
+    <div id="readerPanel" style="margin-top:20px;display:none">
+      <div class="row space"><h2 id="readerTitle">Select a book</h2><select id="chapterSelect" style="max-width:130px" onchange="loadChapter()"></select></div>
+      <div class="reader" id="reader"><p class="muted">Choose a book and chapter to begin reading.</p></div>
+      <p class="muted" id="readerStatus"></p>
+    </div>
+  </section>
+  <section class="card span6">
+    <h2>Ask Bible Guide</h2>
+    <p class="muted">Ask for a verse, encouragement, or a passage to study. This starter guide uses curated Scripture suggestions, not a live AI service.</p>
+    <div class="chatlog" id="chatlog"><div class="bubble bot">Hello! What would you like guidance with today? Try “Give me a Bible verse to go with my day” or “I need encouragement.”</div></div>
+    <div class="chatrow"><input id="chatInput" type="text" placeholder="Ask for a Bible verse or suggestion..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+  </section>
+  <section class="card span6">
+    <h2>Reflection notes</h2>
+    <p class="muted">Write down a thought, prayer, or lesson from today's reading. Notes are stored on this device.</p>
+    <textarea id="notes" rows="7" placeholder="What stood out to you in Scripture today?"></textarea>
+    <div class="row space"><span class="status" id="notesStatus"></span><button onclick="saveNotes()">Save notes</button></div>
+  </section>
+</div>
+</main>
+<footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
+
+<div class="modal" id="authModal">
+ <div class="modalbox">
+  <div class="row space"><h2>Welcome to Bible Study</h2><button class="secondary" onclick="closeAuth()">✕</button></div>
+  <div class="tabs"><button class="tab active" id="signInTab" onclick="authMode('signin')">Sign in</button><button class="tab" id="signUpTab" onclick="authMode('signup')">Create account</button></div>
+  <button style="width:100%" onclick="googleSignIn()">Continue with Google</button>
+  <div style="text-align:center" class="muted">— or use email —</div>
+  <input id="authEmail" type="email" placeholder="Email address">
+  <input id="authPassword" type="password" placeholder="Password (at least 6 characters)">
+  <button style="width:100%" onclick="emailAuth()">Continue with email</button>
+  <div style="text-align:center" class="muted">— or use phone —</div>
+  <input id="authPhone" type="tel" placeholder="Phone number, e.g. +1 555 123 4567">
+  <div id="recaptcha-container"></div>
+  <button class="secondary" style="width:100%" onclick="sendPhoneCode()">Send verification code</button>
+  <input id="phoneCode" type="text" placeholder="SMS verification code">
+  <button class="secondary" style="width:100%" onclick="verifyPhoneCode()">Verify and sign in</button>
+  <p class="status" id="authStatus"></p>
+  <button class="secondary" style="width:100%" onclick="signOutUser()">Sign out</button>
+  <p class="muted">Phone sign-in requires Firebase phone authentication and an authorized domain. Google and email sign-in must be enabled in Firebase Authentication.</p>
+ </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 1) Replace these values with your Firebase project's web app configuration.
+const firebaseConfig = {
+  apiKey: "AIzaSyDJUbFehPCAwqIyvizCpo6DBwmpvnk_B24",
+  authDomain: "jesus-bible-app.firebaseapp.com",
+  databaseURL: "https://jesus-bible-app-default-rtdb.firebaseio.com",
+  projectId: "jesus-bible-app",
+  storageBucket: "jesus-bible-app.firebasestorage.app",
+  messagingSenderId: "547347203750",
+  appId: "1:547347203750:web:0b60fcbd3a68e0afe4d667",
+  measurementId: "G-9BK8C7S51J"
+};
+// Firebase Hosting site ID (used by Firebase CLI hosting configuration):
+// jesus-bible-app-1dc02
+let app, auth, db, firebaseReady=false, confirmationResult=null, recaptcha=null, currentUser=null;
+try {
+  if(firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase setup required");
+  app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); firebaseReady=true;
+  onAuthStateChanged(auth, async user=>{currentUser=user; updateAccount(); if(user) await loadCloudProgress();});
+} catch(e) { console.info("Firebase not configured yet. Local mode enabled."); }
+
+const oldBooks = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi"];
+const newBooks = ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const chapterCounts = {"Genesis":50,"Exodus":40,"Leviticus":27,"Numbers":36,"Deuteronomy":34,"Joshua":24,"Judges":21,"Ruth":4,"1 Samuel":31,"2 Samuel":24,"1 Kings":22,"2 Kings":25,"1 Chronicles":29,"2 Chronicles":36,"Ezra":10,"Nehemiah":13,"Esther":10,"Job":42,"Psalms":150,"Proverbs":31,"Ecclesiastes":12,"Song of Solomon":8,"Isaiah":66,"Jeremiah":52,"Lamentations":5,"Ezekiel":48,"Daniel":12,"Hosea":14,"Joel":3,"Amos":9,"Obadiah":1,"Jonah":4,"Micah":7,"Nahum":3,"Habakkuk":3,"Zephaniah":3,"Haggai":2,"Zechariah":14,"Malachi":4,"Matthew":28,"Mark":16,"Luke":24,"John":21,"Acts":28,"Romans":16,"1 Corinthians":16,"2 Corinthians":13,"Galatians":6,"Ephesians":6,"Philippians":4,"Colossians":4,"1 Thessalonians":5,"2 Thessalonians":3,"1 Timothy":6,"2 Timothy":4,"Titus":3,"Philemon":1,"Hebrews":13,"James":5,"1 Peter":5,"2 Peter":3,"1 John":5,"2 John":1,"3 John":1,"Jude":1,"Revelation":22};
+let testament="Old Testament", selectedBook="", timerSeconds=3600, timerInterval=null;
+const todayKey=()=>new Date().toISOString().slice(0,10);
+let progress=JSON.parse(localStorage.getItem("bibleStudyProgress")||'{"days":{},"completed":0,"streak":0}');
+function persist(){localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();if(currentUser)saveCloudProgress();}
+function renderProgress(){
+ const seconds=progress.days[todayKey()]||0, mins=Math.floor(seconds/60);
+ document.getElementById("todayProgress").textContent=Math.min(60,mins)+" / 60 min";
+ document.getElementById("dailyBar").style.width=Math.min(100,seconds/3600*100)+"%";
+ document.getElementById("completedCount").textContent=progress.completed||0;
+ document.getElementById("streakCount").textContent=(progress.streak||0)+" days";
+}
+function updateAccount(){document.getElementById("accountStatus").textContent=currentUser?"Signed in: "+(currentUser.displayName||currentUser.email||currentUser.phoneNumber||"account")+" · progress sync enabled":"Not signed in — progress is saved on this device.";}
+window.scrollToSection=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
+window.setTestament=t=>{testament=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
+window.renderBooks=()=>{const q=document.getElementById("bookSearch").value.toLowerCase();const list=testament==="Old Testament"?oldBooks:newBooks;document.getElementById("books").innerHTML=list.filter(b=>b.toLowerCase().includes(q)).map(b=>`<button class="book ${selectedBook===b?'active':''}" data-book="${b.replaceAll('"','&quot;')}">${b}<small>${chapterCounts[b]} chapters</small></button>`).join("");document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>selectBook(el.dataset.book)));};
+function selectBook(book){selectedBook=book;document.getElementById("readerPanel").style.display="block";document.getElementById("readerTitle").textContent=book;const s=document.getElementById("chapterSelect");s.innerHTML=Array.from({length:chapterCounts[book]},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join("");renderBooks();loadChapter();}
+async function loadChapter(){if(!selectedBook)return;const chapter=document.getElementById("chapterSelect").value;const reader=document.getElementById("reader");reader.textContent="Loading Scripture…";document.getElementById("readerStatus").textContent="King James Version · Bible text provided by bible-api.com";try{const ref=encodeURIComponent(selectedBook+" "+chapter);const r=await fetch("https://bible-api.com/"+ref+"?translation=kjv");if(!r.ok)throw new Error("Could not load passage");const data=await r.json();reader.innerHTML=data.verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");}catch(e){reader.textContent="Unable to load this chapter right now. Please check your internet connection and try again.";}}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();if(timerSeconds===0){pauseTimer();if(!progress.days[todayKey()+"_done"]){progress.days[todayKey()+"_done"]=true;progress.completed=(progress.completed||0)+1;progress.streak=(progress.streak||0)+1;}persist();document.getElementById("timerMessage").textContent="Challenge complete! Great job spending an hour in Scripture.";alert("Daily Bible reading challenge completed!");}},1000);document.getElementById("timerStart").textContent="Reading…";};
+window.pauseTimer=()=>{clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStart").textContent="Resume reading";persist();};
+window.resetTimer=()=>{pauseTimer();timerSeconds=3600;document.getElementById("timer").textContent="60:00";document.getElementById("timerBar").style.width="0%";document.getElementById("timerMessage").textContent="Timer reset. Start whenever you're ready.";};
+const suggestions=[
+ {keys:["day","today","morning","start"],verse:"Psalm 118:24",text:"This is the day which the LORD hath made; we will rejoice and be glad in it.",tip:"Begin today with gratitude. Consider writing down one thing you are thankful for."},
+ {keys:["anxious","anxiety","worry","stress","afraid"],verse:"Philippians 4:6-7",text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",tip:"Read Philippians 4 and take a moment to pray about what is weighing on you."},
+ {keys:["sad","lonely","hope","hard","encouragement"],verse:"Isaiah 41:10",text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee.",tip:"Read Isaiah 41 and reflect on the promise of God's presence."},
+ {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.",tip:"Study Ephesians 4:25–32 and think about one practical way to show kindness."},
+ {keys:["love","friend","relationship"],verse:"1 Corinthians 13:4",text:"Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up.",tip:"Read 1 Corinthians 13 and reflect on what patient, generous love looks like."},
+ {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
+ {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is the substance of things hoped for, the evidence of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
+];
+window.sendChat=()=>{const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;addBubble(q,"user");input.value="";const lower=q.toLowerCase();let s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));if(!s)s={verse:"Proverbs 16:3",text:"Commit thy works unto the LORD, and thy thoughts shall be established.",tip:"A good place to begin is the Gospel of John. Read a chapter, note what you learn about Jesus, and write down a question to explore."};setTimeout(()=>addBubble(`Here is a passage to consider:\n\n${s.verse} (KJV)\n“${s.text}”\n\nStudy suggestion: ${s.tip}\n\nWould you like to read this passage in the Bible Library?`,"bot"),180);};
+function addBubble(t,type){const el=document.createElement("div");el.className="bubble "+type;el.textContent=t;const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;}
+window.saveNotes=()=>{localStorage.setItem("bibleStudyNotes",document.getElementById("notes").value);document.getElementById("notesStatus").textContent="Notes saved on this device."};
+document.getElementById("notes").value=localStorage.getItem("bibleStudyNotes")||"";
+window.openAuth=()=>document.getElementById("authModal").classList.add("show");window.closeAuth=()=>document.getElementById("authModal").classList.remove("show");
+let mode="signin";window.authMode=m=>{mode=m;document.getElementById("signInTab").classList.toggle("active",m==="signin");document.getElementById("signUpTab").classList.toggle("active",m==="signup");};
+function authMessage(t){document.getElementById("authStatus").textContent=t;}
+window.googleSignIn=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");try{await signInWithPopup(auth,new GoogleAuthProvider());closeAuth();}catch(e){authMessage(e.message);}};
+window.emailAuth=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");const email=document.getElementById("authEmail").value,password=document.getElementById("authPassword").value;try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);closeAuth();}catch(e){authMessage(e.message);}};
+window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmationResult=await signInWithPhoneNumber(auth,document.getElementById("authPhone").value,recaptcha);authMessage("Verification code sent by SMS.");}catch(e){authMessage(e.message);if(recaptcha){recaptcha.clear();recaptcha=null;}}};
+window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
+window.signOutUser=async()=>{if(auth&&currentUser)await signOut(auth);authMessage("Signed out.");};
+async function saveCloudProgress(){if(!db||!currentUser)return;try{await setDoc(doc(db,"users",currentUser.uid),{progress,updatedAt:new Date().toISOString()},{merge:true});}catch(e){console.warn("Cloud progress save failed",e);}}
+async function loadCloudProgress(){if(!db||!currentUser)return;try{const snap=await getDoc(doc(db,"users",currentUser.uid));if(snap.exists()&&snap.data().progress){progress=snap.data().progress;localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();}}catch(e){console.warn("Cloud progress load failed",e);}}
+document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+document.getElementById("timer").textContent="60:00";renderBooks();renderProgress();updateAccount();
+</script>
+</body>
+</html>
