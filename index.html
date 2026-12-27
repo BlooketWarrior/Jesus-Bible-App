@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bible Study</title>
+<title>Jesus Bible App</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/nrV9ZCx6/Bible-app.png">
 <link rel="apple-touch-icon" href="https://i.postimg.cc/nrV9ZCx6/Bible-app.png">
 <style>
@@ -75,7 +75,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 </head>
 <body>
 <header>
-  <div class="brand" onclick="showPage('home')" style="cursor:pointer"><img src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Bible Study icon"><span>Bible</span> Study</div>
+  <div class="brand" onclick="showPage('home')" style="cursor:pointer"><img src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Bible Study icon"><span>Jesus Bible</span> App</div>
   <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
   <div class="user-menu-wrap"><button class="user-menu-trigger" id="userMenuTrigger" onclick="toggleUserMenu()" aria-expanded="false"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span><span class="chevron">▾</span></button><div class="user-dropdown" id="userDropdown"><button onclick="openSettings()">⚙️ <span>Settings</span></button><button class="logout-option" onclick="signOutUser()">↪ <span>Logout</span></button></div></div>
 </header>
@@ -178,7 +178,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
   </section>
   <section id="page-settings" class="page">
     <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your profile and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
-    <div class="settings-card"><h2>Personal information</h2><p class="muted">These details are saved to your Bible Study account.</p>
+    <div class="settings-card"><h2>Personal information</h2><p class="muted">These details are saved to your Jesus Bible App account.</p>
       <div class="settings-grid">
         <label>Gender<select id="profileGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option><option>Other</option></select></label>
         <label>Date of Birth<input id="profileDob" type="date"></label>
@@ -187,14 +187,14 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
     </div>
     <div class="settings-card"><h2>Account details</h2><div class="account-detail"><span>Phone Number</span><strong id="settingsPhone">Not linked</strong></div><div class="account-detail"><span>Member Date Joined</span><strong id="settingsJoined">—</strong></div><div class="account-detail"><span>Sign-in method</span><strong id="settingsProvider">—</strong></div></div>
     <div class="settings-card" id="passwordSettings" style="display:none"><h2>Change password</h2><p class="muted">For accounts created with email and password. Your current password is never displayed.</p><label>New password<input id="newAccountPassword" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password"></label><label>Confirm new password<input id="confirmAccountPassword" type="password" placeholder="Re-enter new password" minlength="6" autocomplete="new-password"></label><button onclick="changeAccountPassword()">Update password</button><p class="status" id="passwordStatus" aria-live="polite"></p></div>
-    <div class="settings-card"><button class="logout-button" onclick="signOutUser()">Log out of Bible Study</button></div>
+    <div class="settings-card"><button class="logout-button" onclick="signOutUser()">Log out of Jesus Bible App</button></div>
   </section>
 </main>
 <footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
 
 <div class="modal" id="authModal">
  <div class="modalbox">
-  <div class="row space"><h2>Welcome to Bible Study</h2><button class="secondary" onclick="closeAuth()">✕</button></div>
+  <div class="row space"><h2>Welcome to Jesus Bible App</h2><button class="secondary" onclick="closeAuth()">✕</button></div>
   <div class="tabs"><button class="tab active" id="signInTab" onclick="authMode('signin')">Sign in</button><button class="tab" id="signUpTab" onclick="authMode('signup')">Create account</button></div>
   <button style="width:100%" onclick="googleSignIn()">Continue with Google</button>
   <div style="text-align:center" class="muted">— or use email —</div>
@@ -244,7 +244,7 @@ const newBooks = ["Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians"
 const chapterCounts = {"Genesis":50,"Exodus":40,"Leviticus":27,"Numbers":36,"Deuteronomy":34,"Joshua":24,"Judges":21,"Ruth":4,"1 Samuel":31,"2 Samuel":24,"1 Kings":22,"2 Kings":25,"1 Chronicles":29,"2 Chronicles":36,"Ezra":10,"Nehemiah":13,"Esther":10,"Job":42,"Psalms":150,"Proverbs":31,"Ecclesiastes":12,"Song of Solomon":8,"Isaiah":66,"Jeremiah":52,"Lamentations":5,"Ezekiel":48,"Daniel":12,"Hosea":14,"Joel":3,"Amos":9,"Obadiah":1,"Jonah":4,"Micah":7,"Nahum":3,"Habakkuk":3,"Zephaniah":3,"Haggai":2,"Zechariah":14,"Malachi":4,"Matthew":28,"Mark":16,"Luke":24,"John":21,"Acts":28,"Romans":16,"1 Corinthians":16,"2 Corinthians":13,"Galatians":6,"Ephesians":6,"Philippians":4,"Colossians":4,"1 Thessalonians":5,"2 Thessalonians":3,"1 Timothy":6,"2 Timothy":4,"Titus":3,"Philemon":1,"Hebrews":13,"James":5,"1 Peter":5,"2 Peter":3,"1 John":5,"2 John":1,"3 John":1,"Jude":1,"Revelation":22};
 let testament="Old Testament", selectedBook="", timerSeconds=3600, timerInterval=null;
 const todayKey=()=>new Date().toISOString().slice(0,10);
-let progress=JSON.parse(localStorage.getItem("bibleStudyProgress")||'{"days":{},"completed":0,"streak":0}');
+let progress=JSON.parse(localStorage.getItem("jesusBibleAppProgress")||'{"days":{},"completed":0,"streak":0}');
 if(!Array.isArray(progress.studyDates))progress.studyDates=[];
 function currentReadingStreak(){
  const dates=new Set(progress.studyDates||[]);let cursor=new Date();cursor.setHours(0,0,0,0);
@@ -258,7 +258,7 @@ function currentReadingStreak(){
 function rewardMonth(){return Math.floor(currentReadingStreak()/30);}
 const rewardEmojis=["✨","😳","😁","😁","👌","🌟","🔥","👑","💎","🏆","🌈","💫"];
 function emojiForMonth(n){return rewardEmojis[(Math.max(1,n)-1)%rewardEmojis.length];}
-function persist(){localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();if(currentUser)saveCloudProgress();}
+function persist(){localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();if(currentUser)saveCloudProgress();}
 function renderRewards(){
  const streak=currentReadingStreak(), months=rewardMonth(), remainder=streak%30, nextMonth=months+1, badge=months?`${emojiForMonth(months)} ${months} month${months===1?"":"s"}`:"";
  const badgeEl=document.getElementById("homeBadge");badgeEl.textContent=badge;badgeEl.style.display=months?"inline-flex":"none";
@@ -386,8 +386,8 @@ function addBubble(t,type){
  }else el.textContent=t;
  const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;
 }
-window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("bibleStudyNotes",notes);document.getElementById("notesStatus").textContent="Notes saved on this device.";if(currentUser&&database){try{await update(ref(database,`users/${currentUser.uid}`),{notes,updatedAt:new Date().toISOString()});document.getElementById("notesStatus").textContent="Notes saved and synced to your account.";}catch(e){console.warn("Cloud notes save failed",e);document.getElementById("notesStatus").textContent="Saved locally; cloud sync failed. Check database rules.";}}};
-document.getElementById("notes").value=localStorage.getItem("bibleStudyNotes")||"";
+window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("jesusBibleAppNotes",notes);document.getElementById("notesStatus").textContent="Notes saved on this device.";if(currentUser&&database){try{await update(ref(database,`users/${currentUser.uid}`),{notes,updatedAt:new Date().toISOString()});document.getElementById("notesStatus").textContent="Notes saved and synced to your account.";}catch(e){console.warn("Cloud notes save failed",e);document.getElementById("notesStatus").textContent="Saved locally; cloud sync failed. Check database rules.";}}};
+document.getElementById("notes").value=localStorage.getItem("jesusBibleAppNotes")||"";
 window.openAuth=()=>document.getElementById("authModal").classList.add("show");window.closeAuth=()=>document.getElementById("authModal").classList.remove("show");
 let mode="signin";window.authMode=m=>{mode=m;document.getElementById("signInTab").classList.toggle("active",m==="signin");document.getElementById("signUpTab").classList.toggle("active",m==="signup");};
 function authMessage(t){document.getElementById("authStatus").textContent=t;}
@@ -397,7 +397,7 @@ window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Fi
 window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
 window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
 async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("bibleStudyProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("bibleStudyNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 document.getElementById("timer").textContent="60:00";renderBooks();renderProgress();updateAccount();
 </script>
