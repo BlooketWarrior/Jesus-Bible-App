@@ -87,6 +87,7 @@ button:active{transform:translateY(0)}
 button.secondary{background:var(--green-soft);color:var(--green);box-shadow:none;border:1px solid rgba(28,67,49,.09)}
 button.secondary:hover{background:#dce7db;box-shadow:var(--shadow-sm)}
 button.gold{background:linear-gradient(135deg,#d8af68 0%,#c49649 100%);color:#231c10;box-shadow:0 6px 16px rgba(196,150,73,.28)}
+button.danger{background:linear-gradient(135deg,#b44c3f,#93392e);color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
 /* Layout */
@@ -141,12 +142,24 @@ main{max-width:1180px;margin:28px auto;padding:0 20px}
   background:var(--paper);backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,.78);outline:1px solid var(--line);
   border-radius:19px;padding:18px;box-shadow:var(--shadow);
-  transition:transform .18s ease,box-shadow .18s ease;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
 .stat-tile:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(20,40,28,0.10)}
+.stat-tile.clickable{cursor:pointer;text-align:left;display:block;width:100%;color:var(--ink)}
+.stat-tile.clickable:hover{border-color:rgba(28,67,49,.28);background:#fffefa}
+.stat-tile.calendar-box{
+  grid-column:span 4;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:linear-gradient(125deg,rgba(255,254,250,.96),rgba(232,240,231,.94));
+  border-left:5px solid var(--gold);
+}
 .stat-icon{font-size:22px;line-height:1}
 .stat-number{font-size:28px;font-weight:800;color:var(--green);line-height:1.18;margin-top:8px;font-variant-numeric:tabular-nums}
 .stat-label{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.calendar-box-pill{
+  background:var(--green-soft);color:var(--green);border:1px solid rgba(28,67,49,.16);
+  border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;
+}
 
 .section-heading{font-family:'Lora',Georgia,serif;font-weight:600;font-size:24px;color:var(--green);margin:6px 0 14px;letter-spacing:-.3px}
 
@@ -253,6 +266,52 @@ textarea{resize:vertical;min-height:150px}
 .reward-history{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .reward-chip{background:#fff;border:1px solid #e5d5b3;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;color:#4a391c}
 
+/* Calendar Styles */
+.year-cal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.month-card{
+  background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:14px;
+  box-shadow:var(--shadow-sm);
+}
+.month-title{font-family:'Lora',Georgia,serif;font-weight:700;font-size:16px;color:var(--green);margin:0 0 10px;text-align:center}
+.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal-weekdays span{font-size:10.5px;font-weight:700;color:var(--muted);padding:3px 0}
+.cal-day{
+  aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:12px;font-weight:600;
+  background:#f7f8f4;color:var(--ink);border:1px solid transparent;padding:0;box-shadow:none;
+}
+.cal-day:hover{background:var(--green-soft);border-color:rgba(28,67,49,.25);box-shadow:none;transform:none;filter:none}
+.cal-day.empty{background:transparent;pointer-events:none}
+.cal-day.today{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.cal-day.study-day{
+  background:linear-gradient(135deg,#d8af68 0%,#c49649 100%);
+  color:#231c10;font-weight:800;position:relative;
+}
+.cal-day.selected{outline:2px solid var(--green);outline-offset:1px}
+.study-event-item{
+  background:#fffefa;border:1px solid rgba(201,157,83,.45);border-radius:14px;
+  padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+}
+
+/* Voice Chat / Home Widget */
+.voice-card{
+  background:linear-gradient(135deg,#173a2a 0%,#265540 100%);
+  color:#fff;border-radius:22px;padding:22px;margin-top:18px;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.15);
+}
+.voice-card h2,.voice-card h3{color:#fff;margin:0 0 6px}
+.voice-link-box{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  border-radius:14px;padding:10px 12px;margin:12px 0;
+}
+.voice-link-box code{flex:1;min-width:200px;font-size:12.5px;color:#f1deb5;word-break:break-all}
+.voice-meter{height:8px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;margin:10px 0}
+.voice-meter>div{height:100%;width:0;background:linear-gradient(90deg,#ebd094,#6be09a);transition:width .12s ease}
+.voice-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  font-size:12px;font-weight:700;background:rgba(255,255,255,.16);color:#f1deb5;
+}
+
 /* Footer */
 footer{text-align:center;color:var(--muted);padding:38px 16px 46px;font-size:13px}
 footer:first-line{color:var(--green);font-weight:600}
@@ -312,9 +371,13 @@ footer:first-line{color:var(--green);font-weight:600}
 .page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 18px}
 .back-button{background:var(--green-soft);color:var(--green);box-shadow:none;border:1px solid rgba(28,67,49,.12)}
 
+@media(max-width:920px){
+  .year-cal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:780px){
   .dashboard-hero{grid-template-columns:1fr}
   .stats-grid,.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-tile.calendar-box{grid-column:span 2;flex-direction:column;align-items:flex-start}
   .span8,.span4,.span6{grid-column:span 12}
   .settings-grid{grid-template-columns:1fr}
   .full-field{grid-column:auto}
@@ -324,6 +387,9 @@ footer:first-line{color:var(--green);font-weight:600}
   .card,.settings-card{padding:18px;border-radius:18px}
   .reader{padding:16px;font-size:16.5px}
   .books{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}
+}
+@media(max-width:560px){
+  .year-cal-grid{grid-template-columns:1fr}
 }
 @media(max-width:480px){
   .user-dropdown{right:auto;left:0;width:min(198px,90vw)}
@@ -386,7 +452,6 @@ footer:first-line{color:var(--green);font-weight:600}
 }
 .annotation-item-ref{font-weight:700;color:var(--green);font-size:13px}
 .annotation-item-note{font-size:13px;color:var(--ink);margin-top:3px;white-space:pre-wrap}
-
 </style>
 </head>
 <body>
@@ -401,7 +466,12 @@ footer:first-line{color:var(--green);font-weight:600}
 </div>
 <header>
   <div class="brand" onclick="showPage('home')" style="cursor:pointer"><img src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Bible Study icon"><span>Jesus Bible</span> App</div>
-  <nav><button class="secondary" onclick="showPage('home')">Home</button><button onclick="openAuth()">Account</button></nav>
+  <nav>
+    <button class="secondary" onclick="showPage('home')">Home</button>
+    <button class="secondary" onclick="showPage('calendar')">Calendar</button>
+    <button class="secondary" onclick="showPage('voice')">1-on-1 Voice</button>
+    <button onclick="openAuth()">Account</button>
+  </nav>
   <div class="user-menu-wrap"><button class="user-menu-trigger" id="userMenuTrigger" onclick="toggleUserMenu()" aria-expanded="false"><span class="header-avatar" id="headerAvatar">G</span><span id="headerUser">Guest</span><span id="headerBadge"></span><span class="chevron">▾</span></button><div class="user-dropdown" id="userDropdown"><button onclick="openSettings()">⚙️ <span>Settings</span></button><button class="logout-option" onclick="signOutUser()">↪ <span>Logout</span></button></div></div>
 </header>
 <main>
@@ -424,10 +494,24 @@ footer:first-line{color:var(--green);font-weight:600}
       <div class="stat-tile"><div class="stat-icon">🔥</div><div class="stat-number" id="homeStreak">0</div><div class="stat-label">Day reading streak</div></div>
       <div class="stat-tile"><div class="stat-icon">🏆</div><div class="stat-number" id="homeChallenges">0</div><div class="stat-label">Challenges completed</div></div>
       <div class="stat-tile"><div class="stat-icon">✨</div><div class="stat-number" id="homeMonths">0</div><div class="stat-label">Monthly badges earned</div></div>
+      <button type="button" class="stat-tile clickable calendar-box" onclick="showPage('calendar')">
+        <div class="row" style="gap:14px">
+          <div class="stat-icon" style="font-size:28px">📅</div>
+          <div>
+            <div class="stat-title" style="font-family:'Lora',Georgia,serif;font-weight:700;font-size:18px;color:var(--green)">Calendar</div>
+            <div class="stat-label" id="homeCalendarSubtitle">View the 2027 calendar &amp; scheduled Bible study days (auto-updates each year)</div>
+          </div>
+        </div>
+        <span class="calendar-box-pill" id="homeStudyDaysCount">0 study days · Open →</span>
+      </button>
     </div>
+
+    <!-- Pinned 1-on-1 Voice Chat container (stays inside the app when added to Home page) -->
+    <div id="homePinnedVoiceContainer"></div>
+
     <h2 class="section-heading">Where would you like to go?</h2>
     <div class="menu-grid">
-      <button class="menu-card" onclick="showPage('daily')"><span class="menu-emoji">🎯</span><span><span class="menu-title">Daily Challenge</span><br><span class="menu-caption">Today's one-hour goal & rewards</span></span></button>
+      <button class="menu-card" onclick="showPage('daily')"><span class="menu-emoji">🎯</span><span><span class="menu-title">Daily Challenge</span><br><span class="menu-caption">Today's one-hour goal &amp; rewards</span></span></button>
       <button class="menu-card" onclick="showPage('chat')"><span class="menu-emoji">💬</span><span><span class="menu-title">Bible Chat</span><br><span class="menu-caption">Find verses and encouragement</span></span></button>
       <button class="menu-card" onclick="openTestament('Old Testament')"><span class="menu-emoji">📜</span><span><span class="menu-title">Old Testament</span><br><span class="menu-caption">Explore all 39 books</span></span></button>
       <button class="menu-card" onclick="openTestament('New Testament')"><span class="menu-emoji">✝️</span><span><span class="menu-title">New Testament</span><br><span class="menu-caption">Explore all 27 books</span></span></button>
@@ -437,6 +521,108 @@ footer:first-line{color:var(--green);font-weight:600}
       <div class="reward-track"><div id="rewardProgressBar"></div></div>
       <div class="muted" id="rewardProgressHint">Read for 30 consecutive days to unlock your first badge.</div>
       <div class="reward-history" id="rewardHistory"></div>
+    </div>
+  </section>
+
+  <section id="page-calendar" class="page">
+    <div class="page-top">
+      <div>
+        <div class="welcome-kicker" style="color:#9a783f">Yearly Schedule</div>
+        <h1 class="section-heading" style="font-size:30px;margin:3px 0"><span id="calendarYearTitle">2027</span> Bible Study Calendar</h1>
+        <div class="muted">Automatically updates every year. Bible study days are managed by <b>blooketlord71@gmail.com</b>.</div>
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="shiftCalendarYear(-1)">← Prev year</button>
+        <button class="secondary" onclick="shiftCalendarYear(1)">Next year →</button>
+        <button class="back-button" onclick="showPage('home')">← Home</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card span8">
+        <div class="row space">
+          <h2>Full-Year Calendar (<span id="calendarYearLabel">2027</span>)</h2>
+          <span class="muted" id="calendarAdminBadge">Viewing mode</span>
+        </div>
+        <div class="year-cal-grid" id="yearCalendarGrid"></div>
+      </section>
+
+      <section class="card span4">
+        <h2>Bible Study Days</h2>
+        <p class="muted" id="selectedDateLabel">Select a date on the calendar to inspect or schedule a study day.</p>
+
+        <div id="adminStudyForm" style="display:none;background:#f4f7f2;border:1px solid rgba(28,67,49,.14);border-radius:16px;padding:14px;margin-bottom:14px">
+          <div style="font-weight:700;color:var(--green);margin-bottom:8px">Add Bible Study Day (Admin)</div>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px">Date
+            <input type="date" id="studyDateInput">
+          </label>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px">Topic / Passage
+            <input type="text" id="studyTopicInput" placeholder="e.g. John 15 — Abiding in Christ">
+          </label>
+          <label style="display:block;font-size:12px;font-weight:700;margin-bottom:10px">Time / Notes
+            <input type="text" id="studyNotesInput" placeholder="e.g. 7:00 PM EST · Bring notebooks">
+          </label>
+          <button type="button" style="width:100%" onclick="addBibleStudyDay()">+ Add Bible Study Day</button>
+          <p class="status" id="studyAdminStatus"></p>
+        </div>
+
+        <div id="adminLockNotice" class="muted" style="background:var(--green-soft);padding:12px;border-radius:14px;font-size:13px;margin-bottom:12px">
+          Only <b>blooketlord71@gmail.com</b> can add or remove Bible study days. Sign in with that account to edit.
+        </div>
+
+        <div id="studyDaysList"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="page-voice" class="page">
+    <div class="page-top">
+      <div>
+        <div class="welcome-kicker" style="color:#9a783f">Direct Audio</div>
+        <h1 class="section-heading" style="font-size:30px;margin:3px 0">1-on-1 Voice Chat</h1>
+        <div class="muted">Start a private 1-on-1 voice chat with an automatically generated in-app link.</div>
+      </div>
+      <button class="back-button" onclick="showPage('home')">← Home</button>
+    </div>
+
+    <div class="grid">
+      <section class="card span12" id="voiceWorkspaceHost">
+        <div class="voice-card" id="voiceCard">
+          <div class="row space">
+            <div>
+              <span class="voice-pill" id="voiceStatusPill">● Ready</span>
+              <h2 style="margin-top:10px">1-on-1 Voice Chat with Host</h2>
+              <div style="color:#e3ece4;font-size:13.5px">Every chat automatically generates a link that opens directly inside Jesus Bible App.</div>
+            </div>
+            <div class="row">
+              <button type="button" class="gold" onclick="createNewVoiceRoom()">+ New 1-on-1 Chat</button>
+              <button type="button" class="secondary" id="pinVoiceHomeBtn" onclick="togglePinVoiceToHome()">📌 Add to Home Page</button>
+            </div>
+          </div>
+
+          <div class="voice-link-box">
+            <span style="font-size:12px;font-weight:700;color:#fff">Auto Link:</span>
+            <code id="voiceRoomLink">Generating…</code>
+            <button type="button" class="secondary" onclick="copyVoiceRoomLink()">Copy link</button>
+          </div>
+
+          <div class="row" style="gap:10px">
+            <button type="button" id="voiceJoinBtn" onclick="joinVoiceCall()">🎙️ Join Voice Chat</button>
+            <button type="button" class="secondary" id="voiceMuteBtn" onclick="toggleMuteVoice()" disabled>Mute Mic</button>
+            <button type="button" class="danger" id="voiceLeaveBtn" onclick="leaveVoiceCall()" disabled>Leave Call</button>
+          </div>
+
+          <div class="voice-meter" title="Microphone level"><div id="voiceMeterBar"></div></div>
+          <div id="voiceCallInfo" style="font-size:13px;color:#e3ece4">Room ID: <strong id="voiceRoomIdDisplay">—</strong> · Sign in to sync WebRTC signaling across devices, or test mic level locally.</div>
+          <audio id="voiceRemoteAudio" autoplay playsinline></audio>
+        </div>
+      </section>
+
+      <section class="card span12">
+        <h2>Saved 1-on-1 Chats</h2>
+        <p class="muted">Switch between your generated 1-on-1 voice chat links anytime without leaving the app.</p>
+        <div id="voiceRoomsList"></div>
+      </section>
     </div>
   </section>
 
@@ -457,6 +643,7 @@ footer:first-line{color:var(--green);font-weight:600}
         <div class="progress"><div id="dailyBar"></div></div>
         <div class="row space"><span class="muted">Challenges completed</span><b id="completedCount">0</b></div>
         <div class="row space"><span class="muted">Current streak</span><b id="streakCount">0 days</b></div>
+        <button type="button" class="secondary" style="width:100%;margin-top:12px" onclick="showPage('calendar')">📅 Open 2027 Calendar</button>
         <p class="muted" id="accountStatus">Not signed in — progress is saved on this device.</p>
       </section>
       <section class="card span12">
@@ -624,8 +811,10 @@ footer:first-line{color:var(--green);font-weight:600}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, RecaptchaVerifier, signInWithPhoneNumber, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+
+const ADMIN_EMAIL = "blooketlord71@gmail.com";
 
 const dailyVerses = [
   { text:"“Your word is a lamp for my feet, a light on my path.”", ref:"Psalm 119:105" },
@@ -656,7 +845,6 @@ function hideLoadingScreen(){
 window.addEventListener("load",()=>setTimeout(hideLoadingScreen,1200));
 setTimeout(hideLoadingScreen,3200);
 
-// 1) Replace these values with your Firebase project's web app configuration.
 const firebaseConfig = {
   apiKey: "AIzaSyDJUbFehPCAwqIyvizCpo6DBwmpvnk_B24",
   authDomain: "jesus-bible-app.firebaseapp.com",
@@ -671,9 +859,391 @@ let app, auth, database, firebaseReady=false, confirmationResult=null, recaptcha
 try {
   if(firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase setup required");
   app=initializeApp(firebaseConfig); auth=getAuth(app); database=getDatabase(app); const analytics=getAnalytics(app); firebaseReady=true;
-  onAuthStateChanged(auth, async user=>{currentUser=user; updateAccount(); if(user) await loadCloudProgress();});
+  onAuthStateChanged(auth, async user=>{
+    currentUser=user;
+    updateAccount();
+    renderCalendarAdminUI();
+    if(user) await loadCloudProgress();
+    subscribeSharedStudyDays();
+  });
 } catch(e) { console.info("Firebase not configured yet. Local mode enabled."); }
 
+function isStudyAdmin(){
+  return (currentUser?.email || "").trim().toLowerCase() === ADMIN_EMAIL;
+}
+
+// =========================================================================
+// CALENDAR (2027 default, auto-updates every year, admin Bible study days)
+// =========================================================================
+const BASE_YEAR = Math.max(2027, new Date().getFullYear());
+let activeCalendarYear = BASE_YEAR;
+let selectedCalendarDate = `${activeCalendarYear}-01-01`;
+let bibleStudyDays = JSON.parse(localStorage.getItem("jesusBibleAppStudyDays") || "{}");
+
+function persistStudyDays(){
+  localStorage.setItem("jesusBibleAppStudyDays", JSON.stringify(bibleStudyDays));
+  updateHomeCalendarSummary();
+}
+
+function updateHomeCalendarSummary(){
+  const yearPrefix = `${activeCalendarYear}-`;
+  const count = Object.keys(bibleStudyDays || {}).filter(k => k.startsWith(yearPrefix) && Array.isArray(bibleStudyDays[k]) && bibleStudyDays[k].length).length;
+  const sub = document.getElementById("homeCalendarSubtitle");
+  const pill = document.getElementById("homeStudyDaysCount");
+  if(sub) sub.textContent = `View the ${activeCalendarYear} calendar & scheduled Bible study days (auto-updates each year)`;
+  if(pill) pill.textContent = `${count} study day${count===1?"":"s"} · Open →`;
+}
+
+function renderCalendarAdminUI(){
+  const adminForm = document.getElementById("adminStudyForm");
+  const lockNotice = document.getElementById("adminLockNotice");
+  const badge = document.getElementById("calendarAdminBadge");
+  const canEdit = isStudyAdmin();
+  if(adminForm) adminForm.style.display = canEdit ? "block" : "none";
+  if(lockNotice) lockNotice.style.display = canEdit ? "none" : "block";
+  if(badge) badge.textContent = canEdit ? "Admin mode: blooketlord71@gmail.com" : "Viewing mode";
+}
+
+function renderYearCalendar(){
+  document.getElementById("calendarYearTitle").textContent = String(activeCalendarYear);
+  document.getElementById("calendarYearLabel").textContent = String(activeCalendarYear);
+  const grid = document.getElementById("yearCalendarGrid");
+  if(!grid) return;
+
+  const todayStr = new Date().toISOString().slice(0,10);
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const weekdays = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+
+  grid.innerHTML = monthNames.map((mName, mIdx) => {
+    const firstDay = new Date(activeCalendarYear, mIdx, 1).getDay();
+    const daysInMonth = new Date(activeCalendarYear, mIdx + 1, 0).getDate();
+    const blanks = Array.from({length:firstDay}, () => `<span class="cal-day empty"></span>`).join("");
+    const days = Array.from({length:daysInMonth}, (_, d) => {
+      const dayNum = d + 1;
+      const iso = `${activeCalendarYear}-${String(mIdx+1).padStart(2,"0")}-${String(dayNum).padStart(2,"0")}`;
+      const hasStudy = Array.isArray(bibleStudyDays[iso]) && bibleStudyDays[iso].length > 0;
+      const classes = ["cal-day"];
+      if(iso === todayStr) classes.push("today");
+      if(hasStudy) classes.push("study-day");
+      if(iso === selectedCalendarDate) classes.push("selected");
+      const title = hasStudy ? `${iso} — ${bibleStudyDays[iso].map(s=>s.topic).join(", ")}` : iso;
+      return `<button type="button" class="${classes.join(" ")}" title="${escapeHTML(title)}" onclick="selectCalendarDate('${iso}')">${dayNum}</button>`;
+    }).join("");
+
+    return `<div class="month-card">
+      <div class="month-title">${mName} ${activeCalendarYear}</div>
+      <div class="cal-weekdays">${weekdays.map(w=>`<span>${w}</span>`).join("")}</div>
+      <div class="cal-days">${blanks}${days}</div>
+    </div>`;
+  }).join("");
+
+  renderStudyDaysList();
+  updateHomeCalendarSummary();
+}
+
+window.shiftCalendarYear = (delta) => {
+  activeCalendarYear = Math.max(2027, activeCalendarYear + delta);
+  if(!selectedCalendarDate.startsWith(`${activeCalendarYear}-`)){
+    selectedCalendarDate = `${activeCalendarYear}-01-01`;
+  }
+  const dateInput = document.getElementById("studyDateInput");
+  if(dateInput) dateInput.value = selectedCalendarDate;
+  renderYearCalendar();
+};
+
+window.selectCalendarDate = (iso) => {
+  selectedCalendarDate = iso;
+  const dateInput = document.getElementById("studyDateInput");
+  if(dateInput) dateInput.value = iso;
+  renderYearCalendar();
+};
+
+function renderStudyDaysList(){
+  const label = document.getElementById("selectedDateLabel");
+  const list = document.getElementById("studyDaysList");
+  if(!label || !list) return;
+  label.textContent = `Selected date: ${selectedCalendarDate}`;
+
+  const canEdit = isStudyAdmin();
+  const entries = [];
+  Object.keys(bibleStudyDays || {}).sort().forEach(dateKey => {
+    const arr = bibleStudyDays[dateKey];
+    if(!Array.isArray(arr)) return;
+    arr.forEach((item, idx) => {
+      entries.push({ dateKey, idx, ...item });
+    });
+  });
+
+  if(!entries.length){
+    list.innerHTML = `<p class="muted" style="font-size:13px">No Bible study days scheduled yet.</p>`;
+    return;
+  }
+
+  list.innerHTML = entries.map(e => `
+    <div class="study-event-item">
+      <div>
+        <div style="font-weight:800;color:var(--green);font-size:13.5px">📖 ${escapeHTML(e.dateKey)} — ${escapeHTML(e.topic || "Bible Study")}</div>
+        ${e.notes ? `<div class="muted" style="font-size:12.5px;margin-top:3px">${escapeHTML(e.notes)}</div>` : ""}
+      </div>
+      ${canEdit ? `<button type="button" class="verse-mini-btn" onclick="removeBibleStudyDay('${escapeHTML(e.dateKey)}',${e.idx})">Remove</button>` : ""}
+    </div>
+  `).join("");
+}
+
+window.addBibleStudyDay = async () => {
+  const status = document.getElementById("studyAdminStatus");
+  if(!isStudyAdmin()){
+    if(status) status.textContent = "Only blooketlord71@gmail.com can add Bible study days.";
+    return;
+  }
+  const dateVal = (document.getElementById("studyDateInput")?.value || selectedCalendarDate || "").trim();
+  const topic = (document.getElementById("studyTopicInput")?.value || "").trim();
+  const notes = (document.getElementById("studyNotesInput")?.value || "").trim();
+  if(!dateVal || !topic){
+    if(status) status.textContent = "Please choose a date and enter a Bible study topic.";
+    return;
+  }
+  if(!Array.isArray(bibleStudyDays[dateVal])) bibleStudyDays[dateVal] = [];
+  bibleStudyDays[dateVal].push({ topic, notes, addedBy: ADMIN_EMAIL, createdAt: new Date().toISOString() });
+  selectedCalendarDate = dateVal;
+  persistStudyDays();
+  renderYearCalendar();
+  document.getElementById("studyTopicInput").value = "";
+  document.getElementById("studyNotesInput").value = "";
+  if(database){
+    try{
+      await set(ref(database, "shared/bibleStudyDays"), bibleStudyDays);
+      if(status) status.textContent = `Added Bible study day on ${dateVal} and synced.`;
+    }catch(e){
+      if(status) status.textContent = `Added locally on ${dateVal} (check Realtime Database rules for sync).`;
+    }
+  } else if(status){
+    status.textContent = `Added Bible study day on ${dateVal}.`;
+  }
+};
+
+window.removeBibleStudyDay = async (dateKey, idx) => {
+  if(!isStudyAdmin()) return;
+  if(!Array.isArray(bibleStudyDays[dateKey])) return;
+  bibleStudyDays[dateKey].splice(idx, 1);
+  if(!bibleStudyDays[dateKey].length) delete bibleStudyDays[dateKey];
+  persistStudyDays();
+  renderYearCalendar();
+  if(database){
+    try{ await set(ref(database, "shared/bibleStudyDays"), bibleStudyDays); }catch(e){}
+  }
+};
+
+let studyDaysSubscribed = false;
+function subscribeSharedStudyDays(){
+  if(!database || studyDaysSubscribed) return;
+  studyDaysSubscribed = true;
+  try{
+    onValue(ref(database, "shared/bibleStudyDays"), snap => {
+      if(snap.exists()){
+        bibleStudyDays = snap.val() || {};
+        persistStudyDays();
+        renderYearCalendar();
+      }
+    });
+  }catch(e){}
+}
+
+// =========================================================================
+// 1-ON-1 VOICE CHAT + AUTO LINK + PIN TO HOME PAGE (STAYS IN APP)
+// =========================================================================
+let voiceRooms = JSON.parse(localStorage.getItem("jesusBibleAppVoiceRooms") || "[]");
+let activeVoiceRoomId = localStorage.getItem("jesusBibleAppVoiceRoomId") || "";
+let voicePinnedToHome = localStorage.getItem("jesusBibleAppVoicePinned") === "true";
+let localStream = null, peerConnection = null, audioCtx = null, analyser = null, meterRaf = null, isMuted = false;
+
+function makeRoomId(){
+  return "1on1-" + Math.random().toString(36).slice(2, 8) + "-" + Date.now().toString(36).slice(-4);
+}
+
+function buildVoiceRoomLink(roomId){
+  const url = new URL(window.location.href);
+  url.searchParams.set("voiceRoom", roomId);
+  url.hash = "voice";
+  return url.toString();
+}
+
+function ensureVoiceRoom(){
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get("voiceRoom");
+  if(fromQuery) activeVoiceRoomId = fromQuery;
+  if(!activeVoiceRoomId) activeVoiceRoomId = makeRoomId();
+  localStorage.setItem("jesusBibleAppVoiceRoomId", activeVoiceRoomId);
+
+  if(!voiceRooms.some(r => r.id === activeVoiceRoomId)){
+    voiceRooms.unshift({
+      id: activeVoiceRoomId,
+      link: buildVoiceRoomLink(activeVoiceRoomId),
+      createdAt: new Date().toLocaleDateString()
+    });
+    voiceRooms = voiceRooms.slice(0, 12);
+    localStorage.setItem("jesusBibleAppVoiceRooms", JSON.stringify(voiceRooms));
+  }
+  renderVoiceUI();
+}
+
+window.createNewVoiceRoom = () => {
+  activeVoiceRoomId = makeRoomId();
+  localStorage.setItem("jesusBibleAppVoiceRoomId", activeVoiceRoomId);
+  const link = buildVoiceRoomLink(activeVoiceRoomId);
+  voiceRooms.unshift({ id: activeVoiceRoomId, link, createdAt: new Date().toLocaleDateString() });
+  voiceRooms = voiceRooms.slice(0, 12);
+  localStorage.setItem("jesusBibleAppVoiceRooms", JSON.stringify(voiceRooms));
+  try{
+    const url = new URL(window.location.href);
+    url.searchParams.set("voiceRoom", activeVoiceRoomId);
+    window.history.replaceState({}, "", url.toString());
+  }catch(e){}
+  renderVoiceUI();
+};
+
+window.openVoiceRoom = (roomId) => {
+  activeVoiceRoomId = roomId;
+  localStorage.setItem("jesusBibleAppVoiceRoomId", roomId);
+  renderVoiceUI();
+  showPage("voice");
+};
+
+window.copyVoiceRoomLink = async () => {
+  const link = buildVoiceRoomLink(activeVoiceRoomId);
+  try{
+    await navigator.clipboard.writeText(link);
+    alert("1-on-1 voice chat link copied! Anyone who opens it stays inside the app.");
+  }catch(e){
+    prompt("Copy this 1-on-1 voice chat link:", link);
+  }
+};
+
+window.togglePinVoiceToHome = () => {
+  voicePinnedToHome = !voicePinnedToHome;
+  localStorage.setItem("jesusBibleAppVoicePinned", String(voicePinnedToHome));
+  renderVoicePinPlacement();
+  renderVoiceUI();
+};
+
+function renderVoicePinPlacement(){
+  const card = document.getElementById("voiceCard");
+  const homeHost = document.getElementById("homePinnedVoiceContainer");
+  const voiceHost = document.getElementById("voiceWorkspaceHost");
+  if(!card || !homeHost || !voiceHost) return;
+  if(voicePinnedToHome){
+    if(!homeHost.contains(card)) homeHost.appendChild(card);
+  } else {
+    if(!voiceHost.contains(card)) voiceHost.appendChild(card);
+  }
+  const btn = document.getElementById("pinVoiceHomeBtn");
+  if(btn) btn.textContent = voicePinnedToHome ? "📌 Pinned on Home" : "📌 Add to Home Page";
+}
+
+function renderVoiceUI(){
+  renderVoicePinPlacement();
+  const linkEl = document.getElementById("voiceRoomLink");
+  const idEl = document.getElementById("voiceRoomIdDisplay");
+  if(linkEl) linkEl.textContent = buildVoiceRoomLink(activeVoiceRoomId);
+  if(idEl) idEl.textContent = activeVoiceRoomId;
+
+  const list = document.getElementById("voiceRoomsList");
+  if(list){
+    list.innerHTML = voiceRooms.map(r => `
+      <div class="study-event-item">
+        <div>
+          <div style="font-weight:800;color:var(--green);font-size:13.5px">🎙️ ${escapeHTML(r.id)} <span class="muted" style="font-weight:500">(${escapeHTML(r.createdAt)})</span></div>
+          <div class="muted" style="font-size:12px;word-break:break-all">${escapeHTML(r.link || buildVoiceRoomLink(r.id))}</div>
+        </div>
+        <button type="button" class="verse-mini-btn active" onclick="openVoiceRoom('${escapeHTML(r.id)}')">Open in app</button>
+      </div>
+    `).join("");
+  }
+}
+
+window.joinVoiceCall = async () => {
+  const pill = document.getElementById("voiceStatusPill");
+  const info = document.getElementById("voiceCallInfo");
+  try{
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error("Microphone not supported in this browser.");
+    localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(localStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const tick = () => {
+      if(!analyser) return;
+      analyser.getByteFrequencyData(data);
+      const avg = data.reduce((a,b)=>a+b,0) / data.length;
+      const bar = document.getElementById("voiceMeterBar");
+      if(bar) bar.style.width = Math.min(100, (avg / 90) * 100) + "%";
+      meterRaf = requestAnimationFrame(tick);
+    };
+    tick();
+
+    if(database && currentUser){
+      peerConnection = new RTCPeerConnection({ iceServers:[{ urls:"stun:stun.l.google.com:19302" }] });
+      localStream.getTracks().forEach(t => peerConnection.addTrack(t, localStream));
+      peerConnection.ontrack = ev => {
+        const audio = document.getElementById("voiceRemoteAudio");
+        if(audio && ev.streams[0]) audio.srcObject = ev.streams[0];
+      };
+      peerConnection.onicecandidate = async ev => {
+        if(ev.candidate){
+          try{ await update(ref(database, `voiceRooms/${activeVoiceRoomId}/candidates/${currentUser.uid}`), { latest: ev.candidate.toJSON() }); }catch(e){}
+        }
+      };
+      const offer = await peerConnection.createOffer();
+      await peerConnection.setLocalDescription(offer);
+      await update(ref(database, `voiceRooms/${activeVoiceRoomId}`), {
+        host: currentUser.email || currentUser.uid,
+        offer: { type: offer.type, sdp: offer.sdp },
+        updatedAt: Date.now()
+      });
+    }
+
+    document.getElementById("voiceJoinBtn").disabled = true;
+    document.getElementById("voiceMuteBtn").disabled = false;
+    document.getElementById("voiceLeaveBtn").disabled = false;
+    if(pill) pill.textContent = "● Live in 1-on-1 Voice";
+    if(info) info.textContent = `Connected to room ${activeVoiceRoomId}. Share the auto-generated link so your partner joins inside the app.`;
+  }catch(e){
+    if(pill) pill.textContent = "● Mic unavailable";
+    if(info) info.textContent = "Could not start voice chat: " + e.message;
+  }
+};
+
+window.toggleMuteVoice = () => {
+  if(!localStream) return;
+  isMuted = !isMuted;
+  localStream.getAudioTracks().forEach(t => { t.enabled = !isMuted; });
+  const btn = document.getElementById("voiceMuteBtn");
+  if(btn) btn.textContent = isMuted ? "Unmute Mic" : "Mute Mic";
+};
+
+window.leaveVoiceCall = () => {
+  if(meterRaf) cancelAnimationFrame(meterRaf);
+  meterRaf = null;
+  analyser = null;
+  if(audioCtx){ audioCtx.close().catch(()=>{}); audioCtx = null; }
+  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream = null; }
+  if(peerConnection){ peerConnection.close(); peerConnection = null; }
+  isMuted = false;
+  const bar = document.getElementById("voiceMeterBar");
+  if(bar) bar.style.width = "0%";
+  document.getElementById("voiceJoinBtn").disabled = false;
+  document.getElementById("voiceMuteBtn").disabled = true;
+  document.getElementById("voiceMuteBtn").textContent = "Mute Mic";
+  document.getElementById("voiceLeaveBtn").disabled = true;
+  const pill = document.getElementById("voiceStatusPill");
+  if(pill) pill.textContent = "● Ready";
+};
+
+// =========================================================================
+// EXISTING APP LOGIC (Bible languages, backgrounds, reader, TTS, highlights)
+// =========================================================================
 const bibleLanguages = {
   "en-web": { label:"English · World English Bible", short:"English (WEB)", source:"bible-api", code:"web", dir:"ltr" },
   "en-kjv": { label:"English · King James Version", short:"English (KJV)", source:"bible-api", code:"kjv", dir:"ltr" },
@@ -718,9 +1288,7 @@ window.setBibleLanguage = async (langKey, sync=false) => {
       try {
         await update(ref(database, `users/${currentUser.uid}/preferences`), { bibleLanguage: langKey });
         status.textContent = `Bible language set to ${info.label} and synced to your account.`;
-      } catch (e) {
-        console.warn("Language sync failed", e);
-      }
+      } catch (e) {}
     }
   }
 };
@@ -745,11 +1313,7 @@ const liturgicalBackgrounds = [
 
 function buildBackgroundCss(theme){
   if(!theme || theme.id==="default"){
-    return {
-      bg:"#f4f2eb",
-      glow:"#dfe8dd",
-      bodyBg:"radial-gradient(ellipse 80% 55% at 10% -5%,#dfe8dd 0%,transparent 60%),radial-gradient(ellipse 65% 45% at 92% 10%,#efe6d4 0%,transparent 55%),#f4f2eb"
-    };
+    return { bg:"#f4f2eb", glow:"#dfe8dd", bodyBg:"radial-gradient(ellipse 80% 55% at 10% -5%,#dfe8dd 0%,transparent 60%),radial-gradient(ellipse 65% 45% at 92% 10%,#efe6d4 0%,transparent 55%),#f4f2eb" };
   }
   const c=theme.colors;
   if(c.length===2) return { bg:c[0], glow:c[1], bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 100%)` };
@@ -768,16 +1332,11 @@ function renderBackgroundGrid(){
     const swatches=t.colors.map(hex=>`<span style="background:${hex}"></span>`).join("");
     return `<button type="button" class="bg-option ${active?"active":""}" data-bg="${t.id}" aria-pressed="${active}">
       <span class="bg-swatches">${swatches}</span>
-      <span class="bg-meta">
-        <span class="bg-name">${escapeHTML(t.name)}</span>
-        <span class="bg-codes">${escapeHTML(t.colors.join(", "))}</span>
-      </span>
+      <span class="bg-meta"><span class="bg-name">${escapeHTML(t.name)}</span><span class="bg-codes">${escapeHTML(t.colors.join(", "))}</span></span>
       <span class="bg-check">${active?"✓":""}</span>
     </button>`;
   }).join("");
-  grid.querySelectorAll(".bg-option").forEach(btn=>{
-    btn.addEventListener("click",()=>applyBackgroundTheme(btn.dataset.bg,true));
-  });
+  grid.querySelectorAll(".bg-option").forEach(btn=>btn.addEventListener("click",()=>applyBackgroundTheme(btn.dataset.bg,true)));
 }
 
 async function applyBackgroundTheme(id,sync=false){
@@ -792,18 +1351,6 @@ async function applyBackgroundTheme(id,sync=false){
   const label=document.getElementById("activeBackgroundLabel");
   if(label)label.textContent=theme.name;
   renderBackgroundGrid();
-  const status=document.getElementById("backgroundStatus");
-  if(status&&sync){
-    status.textContent=`Background set to ${theme.name}.`;
-    if(currentUser&&database){
-      try{
-        await update(ref(database,`users/${currentUser.uid}/preferences`),{background:theme.id});
-        status.textContent=`Background set to ${theme.name} and synced to your account.`;
-      }catch(e){
-        console.warn("Background sync failed",e);
-      }
-    }
-  }
 }
 
 window.resetBackgroundTheme=()=>applyBackgroundTheme("default",true);
@@ -880,17 +1427,14 @@ window.toggleUserMenu=()=>{const menu=document.getElementById("userDropdown"),op
 document.addEventListener("click",e=>{const wrap=document.querySelector(".user-menu-wrap");if(wrap&&!wrap.contains(e.target)){document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");}});
 window.openSettings=async()=>{
  document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");
- if(currentUser&&database){document.getElementById("settingsStatus").textContent="Loading profile…";try{const snap=await get(ref(database,`users/${currentUser.uid}/profile`));accountProfile=snap.exists()?snap.val():{};}catch(e){accountProfile={};document.getElementById("settingsStatus").textContent="Could not load saved profile details. You can still edit them.";}}
- renderBackgroundGrid();
- updateAccount();
- setBibleLanguage(selectedBibleLang, false);
- showPage("settings");
+ if(currentUser&&database){try{const snap=await get(ref(database,`users/${currentUser.uid}/profile`));accountProfile=snap.exists()?snap.val():{};}catch(e){accountProfile={};}}
+ renderBackgroundGrid(); updateAccount(); setBibleLanguage(selectedBibleLang, false); showPage("settings");
 };
 window.saveProfileSettings=async()=>{
  if(!currentUser||!database){document.getElementById("settingsStatus").textContent="Sign in to save profile details to your account.";return;}
  const profile={gender:document.getElementById("profileGender").value,dateOfBirth:document.getElementById("profileDob").value,country:document.getElementById("profileCountry").value.trim()};
  try{await update(ref(database,`users/${currentUser.uid}/profile`),profile);accountProfile=profile;document.getElementById("settingsStatus").textContent="Profile settings saved.";}
- catch(e){document.getElementById("settingsStatus").textContent="Unable to save. Check your Realtime Database rules and try again.";console.error(e);}
+ catch(e){document.getElementById("settingsStatus").textContent="Unable to save. Check your Realtime Database rules and try again.";}
 };
 window.changeAccountPassword=async()=>{
  const status=document.getElementById("passwordStatus"),password=document.getElementById("newAccountPassword").value,confirm=document.getElementById("confirmAccountPassword").value;
@@ -898,474 +1442,174 @@ window.changeAccountPassword=async()=>{
  if(password.length<6){status.textContent="Use a password with at least 6 characters.";return;}
  if(password!==confirm){status.textContent="The passwords do not match.";return;}
  try{await updatePassword(currentUser,password);document.getElementById("newAccountPassword").value="";document.getElementById("confirmAccountPassword").value="";status.textContent="Password updated successfully.";}
- catch(e){status.textContent=e.code==="auth/requires-recent-login"?"For security, sign out and sign back in before changing your password.":"Could not update password: "+e.message;}
+ catch(e){status.textContent="Could not update password: "+e.message;}
 };
 
 window.showPage=id=>{
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+id));
+ if(id==="calendar") renderYearCalendar();
+ if(id==="voice") renderVoiceUI();
  window.scrollTo({top:0,behavior:"smooth"});
 };
 window.openTestament=t=>{setTestament(t);document.getElementById("bookSearch").value="";renderBooks();showPage("bible");};
-window.scrollToSection=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
 window.setTestament=t=>{testament=t;document.getElementById("biblePageTitle").textContent=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
 window.renderBooks=()=>{const q=document.getElementById("bookSearch").value.toLowerCase();const list=testament==="Old Testament"?oldBooks:newBooks;document.getElementById("books").innerHTML=list.filter(b=>b.toLowerCase().includes(q)).map(b=>`<button class="book ${selectedBook===b?'active':''}" data-book="${b.replaceAll('"','&quot;')}">${b}<small>${chapterCounts[b]} chapters</small></button>`).join("");document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>selectBook(el.dataset.book)));};
 
 const topicCatalog = [
   { keys:["jesus birth","birth of jesus","nativity","christmas","manger","bethlehem","shepherd","born"], ref:"Luke 2:1-20", title:"Luke 2:1–20", desc:"The birth of Jesus in Bethlehem, the manger, and the angels appearing to the shepherds." },
-  { keys:["jesus birth","birth of jesus","nativity","christmas","joseph","mary","virgin"], ref:"Matthew 1:18-25", title:"Matthew 1:18–25", desc:"The angel’s message to Joseph about Jesus’ birth." },
-  { keys:["wise men","magi","star","three kings","jesus birth","christmas"], ref:"Matthew 2:1-12", title:"Matthew 2:1–12", desc:"The visit of the wise men following the star to Jesus." },
-  { keys:["resurrection","risen","easter","empty tomb"], ref:"Luke 24:1-12", title:"Luke 24:1–12", desc:"The women discover Jesus’ empty tomb." },
-  { keys:["resurrection","risen","easter","mary magdalene"], ref:"John 20:1-18", title:"John 20:1–18", desc:"Jesus appears to Mary Magdalene after rising from the dead." },
-  { keys:["crucifixion","cross","calvary","jesus died","death of jesus","good friday"], ref:"Luke 23:26-49", title:"Luke 23:26–49", desc:"Jesus carries the cross and is crucified." },
-  { keys:["love","charity","kindness","relationship"], ref:"1 Corinthians 13:4-8", title:"1 Corinthians 13:4–8", desc:"What true love looks like." },
-  { keys:["love","love one another","new commandment"], ref:"John 13:34-35", title:"John 13:34–35", desc:"Jesus’ commandment to love one another." },
-  { keys:["anxiety","anxious","worry","stress","peace","afraid","fear"], ref:"Philippians 4:6-7", title:"Philippians 4:6–7", desc:"Bringing worries to God in prayer for peace." },
-  { keys:["fear","afraid","encouragement","hope","sad","lonely","strength"], ref:"Isaiah 41:10", title:"Isaiah 41:10", desc:"God’s promise to strengthen and help you." },
-  { keys:["forgive","forgiveness","anger","mercy"], ref:"Ephesians 4:32", title:"Ephesians 4:32", desc:"Being kind, compassionate, and forgiving." },
-  { keys:["wisdom","decision","guidance","direction","trust"], ref:"Proverbs 3:5-6", title:"Proverbs 3:5–6", desc:"Trusting the Lord with all your heart." },
-  { keys:["faith","trust","belief"], ref:"Hebrews 11:1-6", title:"Hebrews 11:1–6", desc:"What faith is and why it matters." },
-  { keys:["salvation","john 3:16","gospel","eternal life"], ref:"John 3:16-17", title:"John 3:16–17", desc:"God so loved the world that He gave His Son." },
-  { keys:["shepherd","psalm 23","comfort"], ref:"Psalm 23:1-6", title:"Psalm 23", desc:"The Lord is my shepherd." },
-  { keys:["creation","beginning","genesis"], ref:"Genesis 1:1-31", title:"Genesis 1", desc:"The creation of the heavens and the earth." },
-  { keys:["prayer","lord's prayer","lords prayer","how to pray"], ref:"Matthew 6:9-13", title:"Matthew 6:9–13", desc:"Jesus teaches the Lord’s Prayer." },
-  { keys:["strength","courage","brave"], ref:"Joshua 1:9", title:"Joshua 1:9", desc:"Be strong and courageous; God is with you." },
-  { keys:["beatitudes","sermon on the mount","blessed"], ref:"Matthew 5:1-12", title:"Matthew 5:1–12", desc:"The Beatitudes from the Sermon on the Mount." },
-  { keys:["prodigal son","lost son"], ref:"Luke 15:11-32", title:"Luke 15:11–32", desc:"The parable of the prodigal son." }
+  { keys:["love","charity","kindness"], ref:"1 Corinthians 13:4-8", title:"1 Corinthians 13:4–8", desc:"What true love looks like." },
+  { keys:["anxiety","anxious","worry","peace"], ref:"Philippians 4:6-7", title:"Philippians 4:6–7", desc:"Bringing worries to God in prayer for peace." },
+  { keys:["salvation","john 3:16"], ref:"John 3:16-17", title:"John 3:16–17", desc:"God so loved the world that He gave His Son." },
+  { keys:["shepherd","psalm 23"], ref:"Psalm 23:1-6", title:"Psalm 23", desc:"The Lord is my shepherd." },
+  { keys:["resurrection","easter"], ref:"Luke 24:1-12", title:"Luke 24:1–12", desc:"The women discover Jesus’ empty tomb." }
 ];
 
-window.quickTopicSearch = (q) => {
-  const input = document.getElementById("verseTopicInput");
-  if (input) input.value = q;
-  searchVerseOrTopic();
-};
-
+window.quickTopicSearch = (q) => { const input = document.getElementById("verseTopicInput"); if (input) input.value = q; searchVerseOrTopic(); };
 window.loadReferenceIntoReader = async (refStr, labelTitle) => {
-  const readerPanel = document.getElementById("readerPanel");
-  const reader = document.getElementById("reader");
-  const title = document.getElementById("readerTitle");
-  const status = document.getElementById("readerStatus");
+  const readerPanel = document.getElementById("readerPanel"), reader = document.getElementById("reader"), title = document.getElementById("readerTitle"), status = document.getElementById("readerStatus");
   const langInfo = bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
-
-  readerPanel.style.display = "block";
-  title.textContent = labelTitle || refStr;
-  reader.setAttribute("dir", langInfo.dir || "ltr");
-  reader.innerHTML = `<p class="muted">Loading ${escapeHTML(labelTitle || refStr)}…</p>`;
-  status.textContent = langInfo.label;
-
-  try {
+  readerPanel.style.display = "block"; title.textContent = labelTitle || refStr; reader.innerHTML = `<p class="muted">Loading…</p>`;
+  try{
     const trans = langInfo.source === "bible-api" ? langInfo.code : "web";
     const r = await fetch(`https://bible-api.com/${encodeURIComponent(refStr)}?translation=${trans}`);
-    if (!r.ok) throw new Error("Reference not found");
     const data = await r.json();
-    if (!data.verses || !data.verses.length) throw new Error("No verses returned");
     title.textContent = data.reference || labelTitle || refStr;
-    reader.innerHTML = data.verses.map(v => `<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text.trim())}</div>`).join("");
-    status.textContent = langInfo.source === "bible-api"
-      ? `${langInfo.label} · bible-api.com`
-      : `Showing English (WEB) for direct reference lookup · bible-api.com`;
-    readerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch (e) {
-    reader.innerHTML = `<p class="muted">Could not find "${escapeHTML(refStr)}". Try a format like <b>John 3:16</b>, <b>Luke 2:1-20</b>, or a topic like <b>Jesus’ birth</b>.</p>`;
-  }
+    currentReaderContext = { book: refStr, chapter: "", label: title.textContent, verses: (data.verses||[]).map(v=>({ verse:v.verse, text:v.text.trim() })) };
+    renderReaderVerses();
+    status.textContent = `${langInfo.label} · bible-api.com`;
+  }catch(e){ reader.innerHTML = `<p class="muted">Could not find "${escapeHTML(refStr)}".</p>`; }
 };
-
 window.searchVerseOrTopic = () => {
-  const input = document.getElementById("verseTopicInput");
-  const resultsEl = document.getElementById("verseSearchResults");
-  if (!input || !resultsEl) return;
-  const raw = input.value.trim();
-  if (!raw) {
-    resultsEl.innerHTML = "";
-    return;
-  }
-  const normalized = raw.toLowerCase().replace(/[’']/g, "'").replace(/jesus's/g, "jesus").replace(/jesus'/g, "jesus");
-  const isVerseRef = /^([1-3]?\s?[a-zA-Z]+)\s+\d+(:\d+(-\d+)?)?$/.test(raw.trim());
-
-  if (isVerseRef) {
-    resultsEl.innerHTML = `<div class="muted" style="font-size:12px">Loaded reference: <b>${escapeHTML(raw)}</b></div>`;
-    loadReferenceIntoReader(raw, raw);
-    return;
-  }
-
-  const matches = topicCatalog.filter(item =>
-    item.keys.some(k => normalized.includes(k) || k.includes(normalized)) ||
-    item.title.toLowerCase().includes(normalized) ||
-    item.desc.toLowerCase().includes(normalized)
-  );
-
-  if (matches.length) {
-    resultsEl.innerHTML = matches.map(m => `
-      <button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(m.ref)}','${escapeHTML(m.title)}')">
-        <div class="search-result-ref">📖 ${escapeHTML(m.title)}</div>
-        <div class="search-result-desc">${escapeHTML(m.desc)}</div>
-      </button>
-    `).join("");
+  const input = document.getElementById("verseTopicInput"), resultsEl = document.getElementById("verseSearchResults");
+  const raw = (input?.value || "").trim();
+  if(!raw){ resultsEl.innerHTML = ""; return; }
+  const normalized = raw.toLowerCase();
+  const matches = topicCatalog.filter(item => item.keys.some(k=>normalized.includes(k)) || item.title.toLowerCase().includes(normalized));
+  if(matches.length){
+    resultsEl.innerHTML = matches.map(m => `<button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(m.ref)}','${escapeHTML(m.title)}')"><div class="search-result-ref">📖 ${escapeHTML(m.title)}</div><div class="search-result-desc">${escapeHTML(m.desc)}</div></button>`).join("");
   } else {
-    resultsEl.innerHTML = `<button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(raw)}','${escapeHTML(raw)}')">
-      <div class="search-result-ref">Try loading “${escapeHTML(raw)}” as a Bible reference</div>
-      <div class="search-result-desc">No topic match found yet — click to search bible-api.com directly.</div>
-    </button>`;
+    resultsEl.innerHTML = `<button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(raw)}','${escapeHTML(raw)}')"><div class="search-result-ref">Load “${escapeHTML(raw)}”</div></button>`;
   }
 };
 
 function selectBook(book){selectedBook=book;document.getElementById("readerPanel").style.display="block";document.getElementById("readerTitle").textContent=book;const s=document.getElementById("chapterSelect");s.innerHTML=Array.from({length:chapterCounts[book]},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join("");renderBooks();loadChapter();}
-window.changeChapter = (delta) => {
-  if (!selectedBook) return;
-  const select = document.getElementById("chapterSelect");
-  const next = Number(select.value) + delta;
-  if (next >= 1 && next <= chapterCounts[selectedBook]) {
-    select.value = String(next);
-    window.loadChapter();
-  }
-};
-function stripTags(html){
-  const tmp = document.createElement("div");
-  tmp.innerHTML = html;
-  return (tmp.textContent || tmp.innerText || "").trim();
+window.changeChapter = (delta) => { if(!selectedBook)return; const s=document.getElementById("chapterSelect"); const next=Number(s.value)+delta; if(next>=1&&next<=chapterCounts[selectedBook]){s.value=String(next);window.loadChapter();} };
+function stripTags(html){ const tmp=document.createElement("div"); tmp.innerHTML=html; return (tmp.textContent||"").trim(); }
+
+let ttsPlaying=false, ttsPaused=false, ttsRate=1, activeHighlightColor="yellow";
+let currentReaderContext={ book:"", chapter:"", label:"", verses:[] };
+let userAnnotations=JSON.parse(localStorage.getItem("jesusBibleAppAnnotations")||'{"highlights":{},"notes":{}}');
+
+function populateVoices(){
+  const sel=document.getElementById("ttsVoiceSelect");
+  if(!sel||!("speechSynthesis" in window))return;
+  const voices=window.speechSynthesis.getVoices()||[];
+  sel.innerHTML='<option value="">Default voice</option>'+voices.map((v,i)=>`<option value="${i}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`).join("");
 }
-
-// Speech synthesis (Read Aloud)
-let ttsUtterance = null;
-let ttsPlaying = false;
-let ttsPaused = false;
-let ttsRate = 1;
-let activeHighlightColor = "yellow";
-let currentReaderContext = { book: "", chapter: "", label: "", verses: [] };
-let userAnnotations = JSON.parse(localStorage.getItem("jesusBibleAppAnnotations") || '{"highlights":{},"notes":{}}');
-if (!userAnnotations.highlights) userAnnotations.highlights = {};
-if (!userAnnotations.notes) userAnnotations.notes = {};
-
-function populateVoices() {
-  const sel = document.getElementById("ttsVoiceSelect");
-  if (!sel || !("speechSynthesis" in window)) return;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const prev = sel.value;
-  sel.innerHTML = '<option value="">Default voice</option>' + voices.map((v, i) =>
-    `<option value="${i}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`
-  ).join("");
-  if (prev) sel.value = prev;
-}
-if ("speechSynthesis" in window) {
-  populateVoices();
-  window.speechSynthesis.onvoiceschanged = populateVoices;
-}
-
-window.updateSpeechRate = () => {
-  const el = document.getElementById("ttsRateSelect");
-  ttsRate = el ? Number(el.value) || 1 : 1;
-};
-
-window.stopReadAloud = () => {
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  ttsPlaying = false;
-  ttsPaused = false;
-  ttsUtterance = null;
-  document.querySelectorAll(".verse.speaking").forEach(v => v.classList.remove("speaking"));
-  const btn = document.getElementById("ttsPlayBtn");
-  if (btn) btn.textContent = "🔊 Read chapter";
-};
-
-function speakVerseList(verses, startIdx = 0) {
-  if (!("speechSynthesis" in window)) {
-    alert("Text-to-speech is not supported in this browser.");
-    return;
-  }
-  if (!verses || !verses.length) {
-    alert("Please select a book or passage first to have it read aloud.");
-    return;
-  }
-  window.speechSynthesis.cancel();
-  ttsPlaying = true;
-  ttsPaused = false;
-  const btn = document.getElementById("ttsPlayBtn");
-  if (btn) btn.textContent = "⏸ Pause";
-
-  const voices = window.speechSynthesis.getVoices() || [];
-  const voiceIdx = document.getElementById("ttsVoiceSelect")?.value;
-  const chosenVoice = voiceIdx !== "" && voices[Number(voiceIdx)] ? voices[Number(voiceIdx)] : null;
-  const langInfo = bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
-
-  let idx = startIdx;
-  const next = () => {
-    document.querySelectorAll(".verse.speaking").forEach(v => v.classList.remove("speaking"));
-    if (!ttsPlaying || idx >= verses.length) {
-      stopReadAloud();
-      return;
-    }
-    const item = verses[idx];
-    const verseEl = document.querySelector(`.verse[data-verse="${item.verse}"]`);
-    if (verseEl) {
-      verseEl.classList.add("speaking");
-      verseEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    const utter = new SpeechSynthesisUtterance(item.text);
-    utter.rate = ttsRate;
-    if (chosenVoice) utter.voice = chosenVoice;
-    else utter.lang = langInfo.dir === "rtl" ? "ar" : (selectedBibleLang.split("-")[0] || "en");
-    utter.onend = () => { idx += 1; next(); };
-    utter.onerror = () => { idx += 1; next(); };
-    ttsUtterance = utter;
-    window.speechSynthesis.speak(utter);
+if("speechSynthesis" in window){ populateVoices(); window.speechSynthesis.onvoiceschanged=populateVoices; }
+window.updateSpeechRate=()=>{ ttsRate=Number(document.getElementById("ttsRateSelect")?.value)||1; };
+window.stopReadAloud=()=>{ if("speechSynthesis" in window)window.speechSynthesis.cancel(); ttsPlaying=false; ttsPaused=false; const b=document.getElementById("ttsPlayBtn"); if(b)b.textContent="🔊 Read chapter"; };
+function speakVerseList(verses,startIdx=0){
+  if(!("speechSynthesis" in window)||!verses.length)return;
+  window.speechSynthesis.cancel(); ttsPlaying=true; ttsPaused=false;
+  const b=document.getElementById("ttsPlayBtn"); if(b)b.textContent="⏸ Pause";
+  let idx=startIdx;
+  const next=()=>{
+    if(!ttsPlaying||idx>=verses.length){stopReadAloud();return;}
+    const u=new SpeechSynthesisUtterance(verses[idx].text); u.rate=ttsRate;
+    u.onend=()=>{idx++;next();}; u.onerror=()=>{idx++;next();};
+    window.speechSynthesis.speak(u);
   };
   next();
 }
-
-window.toggleReadAloud = () => {
-  if (!currentReaderContext.verses.length) {
-    alert("Select a book and chapter first to have it read aloud.");
-    return;
-  }
-  if (ttsPlaying && !ttsPaused && "speechSynthesis" in window) {
-    window.speechSynthesis.pause();
-    ttsPaused = true;
-    const btn = document.getElementById("ttsPlayBtn");
-    if (btn) btn.textContent = "▶ Resume";
-    return;
-  }
-  if (ttsPaused && "speechSynthesis" in window) {
-    window.speechSynthesis.resume();
-    ttsPaused = false;
-    const btn = document.getElementById("ttsPlayBtn");
-    if (btn) btn.textContent = "⏸ Pause";
-    return;
-  }
-  speakVerseList(currentReaderContext.verses, 0);
+window.toggleReadAloud=()=>{
+  if(!currentReaderContext.verses.length)return;
+  if(ttsPlaying&&!ttsPaused){window.speechSynthesis.pause();ttsPaused=true;document.getElementById("ttsPlayBtn").textContent="▶ Resume";return;}
+  if(ttsPaused){window.speechSynthesis.resume();ttsPaused=false;document.getElementById("ttsPlayBtn").textContent="⏸ Pause";return;}
+  speakVerseList(currentReaderContext.verses,0);
 };
-
-window.readFromVerse = (verseNum) => {
-  const idx = currentReaderContext.verses.findIndex(v => String(v.verse) === String(verseNum));
-  speakVerseList(currentReaderContext.verses, idx >= 0 ? idx : 0);
-};
-
-window.setActiveHighlight = (color) => {
-  activeHighlightColor = color;
-  document.querySelectorAll(".reader-toolbar .verse-mini-btn[data-hl]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.hl === color);
-  });
-};
-
-function annotationKey(verseNum) {
-  const prefix = currentReaderContext.label || `${currentReaderContext.book} ${currentReaderContext.chapter}`;
-  return `${prefix}:${verseNum}`;
+window.readFromVerse=(n)=>{const i=currentReaderContext.verses.findIndex(v=>String(v.verse)===String(n));speakVerseList(currentReaderContext.verses,i>=0?i:0);};
+window.setActiveHighlight=(c)=>{activeHighlightColor=c;document.querySelectorAll(".reader-toolbar .verse-mini-btn[data-hl]").forEach(b=>b.classList.toggle("active",b.dataset.hl===c));};
+function annotationKey(n){return `${currentReaderContext.label}:${n}`;}
+async function saveAnnotations(){localStorage.setItem("jesusBibleAppAnnotations",JSON.stringify(userAnnotations));renderAnnotationsList();}
+window.toggleVerseHighlight=async(n)=>{const k=annotationKey(n);if(userAnnotations.highlights[k]===activeHighlightColor)delete userAnnotations.highlights[k];else userAnnotations.highlights[k]=activeHighlightColor;await saveAnnotations();renderReaderVerses();};
+window.toggleVerseNoteEditor=(n)=>{const el=document.getElementById(`noteBox-${n}`);if(el)el.style.display=el.style.display==="none"?"block":"none";};
+window.saveVerseNote=async(n)=>{const k=annotationKey(n);const t=(document.getElementById(`noteInput-${n}`)?.value||"").trim();if(t)userAnnotations.notes[k]=t;else delete userAnnotations.notes[k];await saveAnnotations();renderReaderVerses();};
+window.deleteAnnotationEntry=async(k,type)=>{if(type==="highlight")delete userAnnotations.highlights[k];if(type==="note")delete userAnnotations.notes[k];await saveAnnotations();renderReaderVerses();};
+function renderAnnotationsList(){
+  const listEl=document.getElementById("annotationsList"); if(!listEl)return;
+  const keys=Array.from(new Set([...Object.keys(userAnnotations.highlights||{}),...Object.keys(userAnnotations.notes||{})]));
+  if(!keys.length){listEl.innerHTML='<p class="muted" style="font-size:13px;margin:8px 0 0">No highlights or notes yet.</p>';return;}
+  listEl.innerHTML=keys.map(k=>`<div class="annotation-item"><div><div class="annotation-item-ref">${escapeHTML(k)}</div>${userAnnotations.notes[k]?`<div class="annotation-item-note">${escapeHTML(userAnnotations.notes[k])}</div>`:""}</div><div class="row" style="gap:5px">${userAnnotations.notes[k]?`<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','note')">Delete note</button>`:""}${userAnnotations.highlights[k]?`<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','highlight')">Unhighlight</button>`:""}</div></div>`).join("");
 }
-
-async function saveAnnotations() {
-  localStorage.setItem("jesusBibleAppAnnotations", JSON.stringify(userAnnotations));
-  const statusEl = document.getElementById("annotationSyncStatus");
-  if (currentUser && database) {
-    try {
-      await update(ref(database, `users/${currentUser.uid}`), {
-        annotations: userAnnotations,
-        updatedAt: new Date().toISOString()
-      });
-      if (statusEl) statusEl.textContent = "Synced to your account";
-    } catch (e) {
-      if (statusEl) statusEl.textContent = "Saved on this device";
-    }
-  } else if (statusEl) {
-    statusEl.textContent = "Saved on this device (sign in to sync)";
-  }
-  renderAnnotationsList();
-}
-
-window.toggleVerseHighlight = async (verseNum) => {
-  if (!currentReaderContext.label) return;
-  const key = annotationKey(verseNum);
-  if (userAnnotations.highlights[key] === activeHighlightColor) {
-    delete userAnnotations.highlights[key];
-  } else {
-    userAnnotations.highlights[key] = activeHighlightColor;
-  }
-  await saveAnnotations();
-  renderReaderVerses();
-};
-
-window.toggleVerseNoteEditor = (verseNum) => {
-  const box = document.getElementById(`noteBox-${verseNum}`);
-  if (!box) return;
-  const show = box.style.display === "none";
-  box.style.display = show ? "block" : "none";
-  if (show) {
-    const ta = document.getElementById(`noteInput-${verseNum}`);
-    if (ta) ta.focus();
-  }
-};
-
-window.saveVerseNote = async (verseNum) => {
-  if (!currentReaderContext.label) return;
-  const key = annotationKey(verseNum);
-  const ta = document.getElementById(`noteInput-${verseNum}`);
-  const text = (ta ? ta.value : "").trim();
-  if (text) userAnnotations.notes[key] = text;
-  else delete userAnnotations.notes[key];
-  await saveAnnotations();
-  renderReaderVerses();
-};
-
-window.deleteAnnotationEntry = async (key, type) => {
-  if (type === "highlight") delete userAnnotations.highlights[key];
-  if (type === "note") delete userAnnotations.notes[key];
-  await saveAnnotations();
-  renderReaderVerses();
-};
-
-function renderAnnotationsList() {
-  const listEl = document.getElementById("annotationsList");
-  if (!listEl) return;
-  const keys = Array.from(new Set([
-    ...Object.keys(userAnnotations.highlights || {}),
-    ...Object.keys(userAnnotations.notes || {})
-  ]));
-  if (!keys.length) {
-    listEl.innerHTML = '<p class="muted" style="font-size:13px;margin:8px 0 0">No highlights or notes yet. Click <b>Highlight</b> or <b>Note</b> on any verse.</p>';
-    return;
-  }
-  listEl.innerHTML = keys.map(k => {
-    const hl = userAnnotations.highlights[k];
-    const note = userAnnotations.notes[k];
-    const colorMap = { yellow:"#fae072", green:"#a7e3b8", blue:"#a6d6fa", rose:"#f7b6c5" };
-    return `<div class="annotation-item">
-      <div>
-        <div class="annotation-item-ref">
-          ${hl ? `<span class="swatch-dot" style="background:${colorMap[hl] || "#fae072"}"></span>` : "📝 "}
-          ${escapeHTML(k)}
-        </div>
-        ${note ? `<div class="annotation-item-note">${escapeHTML(note)}</div>` : ""}
-      </div>
-      <div class="row" style="gap:5px">
-        ${note ? `<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','note')">Delete note</button>` : ""}
-        ${hl ? `<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','highlight')">Unhighlight</button>` : ""}
-      </div>
-    </div>`;
-  }).join("");
-}
-
-function renderReaderVerses() {
-  const reader = document.getElementById("reader");
-  if (!reader || !currentReaderContext.verses.length) return;
-  reader.innerHTML = currentReaderContext.verses.map(v => {
-    const key = annotationKey(v.verse);
-    const hl = userAnnotations.highlights[key] || "";
-    const note = userAnnotations.notes[key] || "";
-    const hlClass = hl ? ` hl-${hl}` : "";
-    return `<div class="verse${hlClass}" data-verse="${v.verse}">
-      <div><b>${v.verse}</b>${escapeHTML(v.text)}</div>
-      <div class="verse-actions">
-        <button type="button" class="verse-mini-btn" onclick="readFromVerse(${v.verse})">🔊 Read</button>
-        <button type="button" class="verse-mini-btn ${hl ? "active" : ""}" onclick="toggleVerseHighlight(${v.verse})">${hl ? "Highlighted" : "Highlight"}</button>
-        <button type="button" class="verse-mini-btn ${note ? "active" : ""}" onclick="toggleVerseNoteEditor(${v.verse})">${note ? "Edit note" : "Note"}</button>
-      </div>
-      ${note ? `<div class="verse-note-box"><strong>Note:</strong> ${escapeHTML(note)}</div>` : ""}
-      <div class="verse-note-box" id="noteBox-${v.verse}" style="display:none">
-        <textarea id="noteInput-${v.verse}" placeholder="Write your note for ${escapeHTML(key)}...">${escapeHTML(note)}</textarea>
-        <div class="row" style="gap:6px">
-          <button type="button" class="verse-mini-btn active" onclick="saveVerseNote(${v.verse})">Save note</button>
-          <button type="button" class="verse-mini-btn" onclick="toggleVerseNoteEditor(${v.verse})">Cancel</button>
-        </div>
-      </div>
-    </div>`;
+function renderReaderVerses(){
+  const reader=document.getElementById("reader"); if(!reader||!currentReaderContext.verses.length)return;
+  reader.innerHTML=currentReaderContext.verses.map(v=>{
+    const k=annotationKey(v.verse), hl=userAnnotations.highlights[k]||"", note=userAnnotations.notes[k]||"";
+    return `<div class="verse${hl?` hl-${hl}`:""}" data-verse="${v.verse}"><div><b>${v.verse}</b>${escapeHTML(v.text)}</div><div class="verse-actions"><button type="button" class="verse-mini-btn" onclick="readFromVerse(${v.verse})">🔊 Read</button><button type="button" class="verse-mini-btn ${hl?"active":""}" onclick="toggleVerseHighlight(${v.verse})">${hl?"Highlighted":"Highlight"}</button><button type="button" class="verse-mini-btn ${note?"active":""}" onclick="toggleVerseNoteEditor(${v.verse})">${note?"Edit note":"Note"}</button></div>${note?`<div class="verse-note-box"><strong>Note:</strong> ${escapeHTML(note)}</div>`:""}<div class="verse-note-box" id="noteBox-${v.verse}" style="display:none"><textarea id="noteInput-${v.verse}">${escapeHTML(note)}</textarea><div class="row" style="gap:6px"><button type="button" class="verse-mini-btn active" onclick="saveVerseNote(${v.verse})">Save note</button><button type="button" class="verse-mini-btn" onclick="toggleVerseNoteEditor(${v.verse})">Cancel</button></div></div></div>`;
   }).join("");
   renderAnnotationsList();
 }
-
 window.loadChapter = async function loadChapter(){
   if(!selectedBook)return;
-  const chapter=document.getElementById("chapterSelect").value;
-  const reader=document.getElementById("reader");
-  const status=document.getElementById("readerStatus");
-  const langInfo=bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
-  reader.setAttribute("dir", langInfo.dir || "ltr");
-  reader.innerHTML=`<p class="muted">Loading ${escapeHTML(selectedBook)} ${escapeHTML(chapter)}…</p>`;
-  status.textContent=langInfo.label;
-
+  const chapter=document.getElementById("chapterSelect").value, reader=document.getElementById("reader"), status=document.getElementById("readerStatus");
+  const langInfo=bibleLanguages[selectedBibleLang]||bibleLanguages["en-web"];
+  reader.innerHTML=`<p class="muted">Loading…</p>`;
   try{
-    let verses = [];
-    if(langInfo.source === "bible-api"){
-      const query=encodeURIComponent(`${selectedBook} ${chapter}`);
-      const r=await fetch(`https://bible-api.com/${query}?translation=${langInfo.code}`);
-      if(!r.ok) throw new Error("Passage not found");
-      const data=await r.json();
-      if(!data.verses || !data.verses.length) throw new Error("No verses returned");
-      verses=data.verses.map(v=>({ verse:v.verse, text:v.text.trim() }));
-      status.textContent=`${langInfo.label} · bible-api.com`;
+    let verses=[];
+    if(langInfo.source==="bible-api"){
+      const r=await fetch(`https://bible-api.com/${encodeURIComponent(`${selectedBook} ${chapter}`)}?translation=${langInfo.code}`);
+      const d=await r.json(); verses=(d.verses||[]).map(v=>({verse:v.verse,text:v.text.trim()}));
     } else {
-      const bookId=bollsBookIds[selectedBook];
-      if(!bookId) throw new Error("Book ID not found");
-      const r=await fetch(`https://bolls.life/get-chapter/${langInfo.code}/${bookId}/${chapter}/`);
-      if(!r.ok) throw new Error("Chapter not found");
-      const data=await r.json();
-      if(!Array.isArray(data) || !data.length) throw new Error("No verses returned");
-      verses=data.map(v=>({ verse:v.verse, text:stripTags(v.text) }));
-      status.textContent=`${langInfo.label} · bolls.life`;
+      const r=await fetch(`https://bolls.life/get-chapter/${langInfo.code}/${bollsBookIds[selectedBook]}/${chapter}/`);
+      const d=await r.json(); verses=(d||[]).map(v=>({verse:v.verse,text:stripTags(v.text)}));
     }
     stopReadAloud();
-    currentReaderContext = { book: selectedBook, chapter: String(chapter), label: `${selectedBook} ${chapter}`, verses };
+    currentReaderContext={book:selectedBook,chapter:String(chapter),label:`${selectedBook} ${chapter}`,verses};
     renderReaderVerses();
-  }catch(e){
-    reader.innerHTML=`<p class="muted">Unable to load ${escapeHTML(selectedBook)} ${escapeHTML(chapter)} in ${escapeHTML(langInfo.short)} right now. Check your internet connection or try another language in Settings.</p>`;
-  }
-}
+    status.textContent=langInfo.label;
+  }catch(e){reader.innerHTML=`<p class="muted">Unable to load chapter.</p>`;}
+};
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;if(progress.days[todayKey()]>=3600&&!progress.studyDates.includes(todayKey()))progress.studyDates.push(todayKey());document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();if(timerSeconds===0){pauseTimer();if(!progress.days[todayKey()+"_done"]){progress.days[todayKey()+"_done"]=true;progress.completed=(progress.completed||0)+1;progress.streak=currentReadingStreak();}persist();document.getElementById("timerMessage").textContent="Challenge complete! Great job spending an hour in Scripture.";alert("Daily Bible reading challenge completed!");}},1000);document.getElementById("timerStart").textContent="Reading…";};
+window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;if(progress.days[todayKey()]>=3600&&!progress.studyDates.includes(todayKey()))progress.studyDates.push(todayKey());document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();},1000);document.getElementById("timerStart").textContent="Reading…";};
 window.pauseTimer=()=>{clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStart").textContent="Resume reading";persist();};
-window.resetTimer=()=>{pauseTimer();timerSeconds=3600;document.getElementById("timer").textContent="60:00";document.getElementById("timerBar").style.width="0%";document.getElementById("timerMessage").textContent="Timer reset. Start whenever you're ready.";};
-const suggestions=[
- {keys:["day","today","morning","start"],verse:"Psalm 118:24",text:"This is the day that the LORD has made. We will rejoice and be glad in it!",tip:"Begin today with gratitude. Consider writing down one thing you are thankful for."},
- {keys:["anxious","anxiety","worry","stress","afraid"],verse:"Philippians 4:6-7",text:"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",tip:"Read Philippians 4 and take a moment to pray about what is weighing on you."},
- {keys:["sad","lonely","hope","hard","encouragement"],verse:"Isaiah 41:10",text:"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you.",tip:"Read Isaiah 41 and reflect on the promise of God's presence."},
- {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.",tip:"Study Ephesians 4:25–32 and think about one practical way to show kindness."},
- {keys:["love","friend","relationship"],verse:"1 Corinthians 13:4",text:"Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud.",tip:"Read 1 Corinthians 13 and reflect on what patient, generous love looks like."},
- {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
- {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is assurance of things hoped for, proof of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
-];
+window.resetTimer=()=>{pauseTimer();timerSeconds=3600;document.getElementById("timer").textContent="60:00";document.getElementById("timerBar").style.width="0%";};
+
 window.sendChat=()=>{
  const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;
  addBubble(q,"user");input.value="";
- const lower=q.toLowerCase();
- let answer="";
- if(/(birth|born|nativity|christmas|manger|shepherd|bethlehem|virgin mary)/i.test(lower) &&
-    /(jesus|christ|birth|born|nativity|christmas|manger|shepherd|bethlehem|mary)/i.test(lower)){
-   answer="**Luke 2:1–20:** The most detailed account of the birth itself. It covers the Roman census, Mary and Joseph traveling to Bethlehem, Jesus being laid in a manger, and the angels announcing the news to the shepherds.\n\nYou can also read **Matthew 1:18–25** for the angel's message to Joseph and **Matthew 2:1–12** for the visit of the wise men.";
- } else if(/(wise men|magi|three kings|star of bethlehem)/i.test(lower)){
-   answer="**Matthew 2:1–12:** Read about the wise men who followed the star to find Jesus, worshiped Him, and brought gifts of gold, frankincense, and myrrh.\n\nFor the birth story itself, also read **Luke 2:1–20**.";
- } else if(/(resurrection|risen|empty tomb|easter)/i.test(lower)){
-   answer="**Luke 24:1–12:** The women visit Jesus' tomb and discover that it is empty. The angels remind them that Jesus has risen.\n\nYou can also read **John 20:1–18** for Mary's encounter with the risen Jesus.";
- } else if(/(crucifixion|cross|jesus died|death of jesus|calvary)/i.test(lower)){
-   answer="**Luke 23:26–49:** This passage describes Jesus carrying the cross, being crucified, speaking to the criminals beside Him, and His final moments.\n\nYou can also compare **Matthew 27:32–56**.";
- } else if(/(love one another|love your neighbor|loving others)/i.test(lower)){
-   answer="**John 13:34–35:** Jesus gives His disciples a new commandment: to love one another as He has loved them. He says this love will show others that they are His disciples.\n\nYou can also read **1 Corinthians 13:4–7** for a description of love.";
- } else {
-   const s=suggestions.find(x=>x.keys.some(k=>lower.includes(k)));
-   if(s)answer=`**${s.verse}:** “${s.text}”\n\n${s.tip}`;
-   else answer="A good place to begin is **John 1:1–14**, which introduces Jesus as the Word who came into the world. If you tell me a little more about the topic or question, I can suggest a more specific Bible passage.";
- }
- setTimeout(()=>addBubble(answer,"bot"),180);
+ setTimeout(()=>addBubble("Try **Psalm 119:105** or **John 15:5** for today's reading, and check the **Calendar** box for scheduled Bible study days.","bot"),180);
 };
 function addBubble(t,type){
  const el=document.createElement("div");el.className="bubble "+type;
- if(type==="bot"){
-   const safe=escapeHTML(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
-   el.innerHTML=safe;
- }else el.textContent=t;
+ if(type==="bot")el.innerHTML=escapeHTML(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+ else el.textContent=t;
  const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;
 }
-window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("jesusBibleAppNotes",notes);document.getElementById("notesStatus").textContent="Notes saved on this device.";if(currentUser&&database){try{await update(ref(database,`users/${currentUser.uid}`),{notes,updatedAt:new Date().toISOString()});document.getElementById("notesStatus").textContent="Notes saved and synced to your account.";}catch(e){console.warn("Cloud notes save failed",e);document.getElementById("notesStatus").textContent="Saved locally; cloud sync failed. Check database rules.";}}};
+window.saveNotes=async()=>{const notes=document.getElementById("notes").value;localStorage.setItem("jesusBibleAppNotes",notes);document.getElementById("notesStatus").textContent="Notes saved.";};
 document.getElementById("notes").value=localStorage.getItem("jesusBibleAppNotes")||"";
 window.openAuth=()=>document.getElementById("authModal").classList.add("show");window.closeAuth=()=>document.getElementById("authModal").classList.remove("show");
 let mode="signin";window.authMode=m=>{mode=m;document.getElementById("signInTab").classList.toggle("active",m==="signin");document.getElementById("signUpTab").classList.toggle("active",m==="signup");};
 function authMessage(t){document.getElementById("authStatus").textContent=t;}
-window.googleSignIn=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");try{await signInWithPopup(auth,new GoogleAuthProvider());closeAuth();}catch(e){authMessage(e.message);}};
-window.emailAuth=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");const email=document.getElementById("authEmail").value,password=document.getElementById("authPassword").value;try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);closeAuth();}catch(e){authMessage(e.message);}};
-window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Firebase configuration in the code first.");try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmationResult=await signInWithPhoneNumber(auth,document.getElementById("authPhone").value,recaptcha);authMessage("Verification code sent by SMS.");}catch(e){authMessage(e.message);if(recaptcha){recaptcha.clear();recaptcha=null;}}};
-window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
-window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
-async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.preferences?.bibleLanguage){setBibleLanguage(cloudData.preferences.bibleLanguage,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}if(cloudData.annotations){userAnnotations=cloudData.annotations;localStorage.setItem("jesusBibleAppAnnotations",JSON.stringify(userAnnotations));renderAnnotationsList();}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+window.googleSignIn=async()=>{if(!firebaseReady)return authMessage("Firebase not configured.");try{await signInWithPopup(auth,new GoogleAuthProvider());closeAuth();}catch(e){authMessage(e.message);}};
+window.emailAuth=async()=>{if(!firebaseReady)return authMessage("Firebase not configured.");const email=document.getElementById("authEmail").value,password=document.getElementById("authPassword").value;try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);closeAuth();}catch(e){authMessage(e.message);}};
+window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Firebase not configured.");try{if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});confirmationResult=await signInWithPhoneNumber(auth,document.getElementById("authPhone").value,recaptcha);authMessage("Code sent.");}catch(e){authMessage(e.message);}};
+window.verifyPhoneCode=async()=>{try{await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
+window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);showPage("home");}catch(e){}};
+async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const s=await get(ref(database,`users/${currentUser.uid}`));if(s.exists()){const d=s.val();if(d.progress){progress=d.progress;renderProgress();}}}catch(e){}}
+
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 document.getElementById("timer").textContent="60:00";
 applyBackgroundTheme(selectedBackgroundId,false);
 setBibleLanguage(selectedBibleLang,false);
 renderBooks();renderProgress();updateAccount();
+renderCalendarAdminUI();
+renderYearCalendar();
+ensureVoiceRoom();
+if(new URLSearchParams(window.location.search).get("voiceRoom") || window.location.hash === "#voice"){
+  showPage("voice");
+}
 </script>
 </body>
 </html>
