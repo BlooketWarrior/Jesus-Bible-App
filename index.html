@@ -22,18 +22,18 @@
 .loader-bar::after{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,#d6ad69,#f4dfb2);border-radius:999px;animation:loaderSlide 1.15s ease-in-out infinite}
 @keyframes loaderSlide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 
-header{position:sticky;top:0;z-index:4;background:rgba(31,68,49,.96);backdrop-filter:blur(14px);color:white;padding:13px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 22px #172d201c}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:850;letter-spacing:-.5px}.brand img{width:28px;height:28px;border-radius:7px;object-fit:cover}.brand span{color:#e8c98f}nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s}button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #1b38251b}button:active{transform:translateY(0)}button.secondary{background:#edf2ec;color:var(--green)}button.gold{background:var(--gold);color:#2d281f}button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:20;overflow:visible;background:rgba(31,68,49,.96);backdrop-filter:blur(14px);color:white;padding:13px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 22px #172d201c}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:850;letter-spacing:-.5px}.brand img{width:28px;height:28px;border-radius:7px;object-fit:cover}.brand span{color:#e8c98f}nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--green);color:#fff;font-weight:700;transition:transform .16s,background .16s,box-shadow .16s}button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #1b38251b}button:active{transform:translateY(0)}button.secondary{background:#edf2ec;color:var(--green)}button.gold{background:var(--gold);color:#2d281f}button:disabled{opacity:.45;cursor:not-allowed}
 main{max-width:1180px;margin:30px auto;padding:0 20px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#1f4935 0%,#37684a 62%,#54795a 100%);color:white;border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:22px;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:220px;line-height:1;color:#ffffff0d;transform:rotate(12deg);pointer-events:none}.hero h1{position:relative;z-index:1;font-family:Georgia,serif;font-weight:600;letter-spacing:-1.1px;font-size:clamp(31px,5vw,48px);line-height:1.12;margin:8px 0 12px;max-width:650px}.hero p{position:relative;z-index:1;margin:0;color:#e8eee8;max-width:600px;font-size:16px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c98e;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:23px;box-shadow:var(--shadow);min-width:0}.card h2{font-family:Georgia,serif;font-size:23px;letter-spacing:-.35px;margin:0 0 13px;color:#263b2d}.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.timer{font-size:clamp(42px,7vw,58px);line-height:1.1;font-weight:800;letter-spacing:-2px;color:var(--green);font-variant-numeric:tabular-nums;margin:18px 0 10px}.progress{height:9px;background:#e9ece5;border-radius:30px;overflow:hidden;margin:13px 0 18px}.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#e7c98f);border-radius:30px;width:0;transition:width .25s}.card p{margin-top:7px}.card .muted{font-size:13px}#challenge{background:linear-gradient(145deg,#fffefa,#f5f7ef)}#challenge>p b{color:var(--green)}#todayLabel{font-size:12px;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:30px;font-weight:700}#todayProgress,#completedCount,#streakCount{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select,textarea{width:100%;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{border-color:#7d9c83;box-shadow:0 0 0 3px #37684a18}.search{margin:8px 0 16px}.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;max-height:450px;overflow:auto;padding:2px 4px 4px 2px}.book{background:#f7f8f3;color:var(--ink);border:1px solid #e6e9e1;text-align:left;font-weight:700;padding:12px 13px;border-radius:13px}.book:hover{background:#edf3eb;border-color:#bdcdbd}.book small{display:block;color:var(--muted);font-weight:500;font-size:11px;margin-top:2px}.book.active{border-color:var(--green2);background:#eaf1e9;box-shadow:inset 0 0 0 1px var(--green2)}.tabs{display:flex;gap:7px;margin-bottom:13px;background:#f0f2ec;padding:5px;border-radius:13px;width:max-content;max-width:100%}.tab{background:transparent;color:#627064;padding:9px 14px;border-radius:10px;box-shadow:none}.tab:hover{box-shadow:none;background:#e4eae1}.tab.active{background:var(--green);color:white;box-shadow:0 3px 8px #1c42251f}.reader{min-height:130px;white-space:pre-wrap;font-family:Georgia,serif;font-size:17px;line-height:1.85}.verse{padding:12px 3px;border-bottom:1px solid #eceee8}.verse b{font-family:system-ui,sans-serif;font-size:12px;color:#9a783f;margin-right:9px}.chatlog{height:260px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fafbf7;margin-bottom:11px}.bubble{padding:11px 14px;border-radius:14px;margin:8px 0;max-width:91%;white-space:pre-wrap;font-size:14px}.bot{background:#edf2eb;color:#314538;border-bottom-left-radius:4px}.user{background:#e9dfca;color:#3b3325;margin-left:auto;border-bottom-right-radius:4px}.chatrow{display:grid;grid-template-columns:1fr auto;gap:8px}.chatrow button{padding-left:20px;padding-right:20px}textarea{resize:vertical;min-height:150px}.status{font-size:13px;color:var(--muted);min-height:18px}footer{text-align:center;color:var(--muted);padding:35px 12px 42px;font-size:13px}footer:first-line{color:#526d59}
 .modal{position:fixed;inset:0;background:#101b14a8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;z-index:8}.modal.show{display:flex}.modalbox{background:var(--paper);border:1px solid #ffffff80;border-radius:22px;padding:25px;width:min(460px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0003}.modalbox h2{font-family:Georgia,serif;color:var(--green);margin:0}.modalbox>*{margin-bottom:11px}.modalbox .muted{font-size:12px}.modalbox .tabs{width:100%}.modalbox .tabs button{flex:1}.modalbox>button[onclick="googleSignIn()"]{background:#fff;color:#27332a;border:1px solid var(--line)}#recaptcha-container{overflow:hidden}.status{line-height:1.4}
 
 /* Account dropdown and settings */
-.user-menu-wrap{position:relative;z-index:7}
+.user-menu-wrap{position:relative;z-index:30}
 .user-menu-trigger{display:flex;align-items:center;gap:8px;background:#ffffff12;color:#fff;padding:5px 10px 5px 5px;border:1px solid #ffffff35;border-radius:30px;font-size:13px}
 .user-menu-trigger:hover{background:#ffffff20;box-shadow:none}
 .user-menu-trigger .header-avatar{flex:0 0 34px}
 .user-menu-trigger .chevron{font-size:12px;color:#e8c98f;margin-left:2px}
-.user-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:185px;background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:7px;box-shadow:0 15px 38px #15271930}
+.user-dropdown{display:none;position:absolute;right:0;top:calc(100% + 9px);width:195px;z-index:40;background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:7px;box-shadow:0 15px 38px #15271930}
 .user-dropdown.open{display:block}
 .user-dropdown button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:#263b2d;padding:11px 12px;border-radius:10px}
 .user-dropdown button:hover{background:#edf2eb;box-shadow:none}
@@ -96,6 +96,19 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 .reward-history{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.reward-chip{background:#fff;border:1px solid #e6dac3;padding:6px 9px;border-radius:99px;font-size:12px}
 @media(max-width:780px){.dashboard-hero{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header nav button{padding:9px 11px;font-size:12px}}
 @media(max-width:420px){.stats-grid{gap:9px}.stat-tile{padding:13px}.menu-card{min-height:132px;padding:14px}}
+
+select{cursor:pointer;color:var(--ink);background:#fff}
+.verse-search-box{background:#f5f7f1;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0 18px}
+.verse-search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:6px}
+.verse-search-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.topic-chip{background:#fff;color:var(--green);border:1px solid #d5ddd2;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;box-shadow:none}
+.topic-chip:hover{background:#eaf1e8;border-color:#9fb69e;box-shadow:none}
+.search-results{margin-top:12px;display:grid;gap:8px}
+.search-result-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;text-align:left;color:var(--ink);width:100%;box-shadow:none}
+.search-result-card:hover{background:#eef3ec;border-color:#b8cab7;box-shadow:none}
+.search-result-ref{font-weight:800;color:var(--green);font-size:14px}
+.search-result-desc{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+@media(max-width:480px){.user-dropdown{right:auto;left:0;width:min(195px,90vw)}.verse-search-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -200,7 +213,26 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
     <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">The 66 books of Scripture</div><h1 class="section-heading" id="biblePageTitle" style="font-size:30px;margin:3px 0">Old Testament</h1><div class="muted">Search for a book, choose a chapter, and start reading.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
     <section class="card">
       <div class="row space"><h2>Bible library</h2><span class="muted" id="activeTranslationLabel">English · World English Bible</span></div>
-      <input class="search" id="bookSearch" type="text" placeholder="Search for a Bible book..." oninput="renderBooks()">
+      <div class="verse-search-box">
+        <div class="row space">
+          <strong style="color:var(--green);font-size:14px">Search by verse reference or topic</strong>
+          <span class="muted" style="font-size:12px">e.g. John 3:16 or Jesus’ birth</span>
+        </div>
+        <div class="verse-search-row">
+          <input id="verseTopicInput" type="text" placeholder="Search a verse (John 3:16, Luke 2:1-20) or topic (Jesus’ birth, love, faith)..." onkeydown="if(event.key==='Enter')searchVerseOrTopic()">
+          <button type="button" onclick="searchVerseOrTopic()">Search</button>
+        </div>
+        <div class="verse-search-chips">
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('Jesus’ birth')">Jesus’ birth</button>
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('John 3:16')">John 3:16</button>
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('Resurrection')">Resurrection</button>
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('Psalm 23')">Psalm 23</button>
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('Anxiety')">Anxiety</button>
+          <button type="button" class="topic-chip" onclick="quickTopicSearch('Love')">Love</button>
+        </div>
+        <div id="verseSearchResults" class="search-results"></div>
+      </div>
+      <input class="search" id="bookSearch" type="text" placeholder="Filter Bible books by name..." oninput="renderBooks()">
       <div class="tabs"><button class="tab active" id="oldTab" onclick="setTestament('Old Testament')">Old Testament</button><button class="tab" id="newTab" onclick="setTestament('New Testament')">New Testament</button></div>
       <div class="books" id="books"></div>
       <div id="readerPanel" style="margin-top:20px;display:none">
@@ -573,6 +605,105 @@ window.openTestament=t=>{setTestament(t);document.getElementById("bookSearch").v
 window.scrollToSection=id=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
 window.setTestament=t=>{testament=t;document.getElementById("biblePageTitle").textContent=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
 window.renderBooks=()=>{const q=document.getElementById("bookSearch").value.toLowerCase();const list=testament==="Old Testament"?oldBooks:newBooks;document.getElementById("books").innerHTML=list.filter(b=>b.toLowerCase().includes(q)).map(b=>`<button class="book ${selectedBook===b?'active':''}" data-book="${b.replaceAll('"','&quot;')}">${b}<small>${chapterCounts[b]} chapters</small></button>`).join("");document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>selectBook(el.dataset.book)));};
+
+const topicCatalog = [
+  { keys:["jesus birth","birth of jesus","nativity","christmas","manger","bethlehem","shepherd","born"], ref:"Luke 2:1-20", title:"Luke 2:1–20", desc:"The birth of Jesus in Bethlehem, the manger, and the angels appearing to the shepherds." },
+  { keys:["jesus birth","birth of jesus","nativity","christmas","joseph","mary","virgin"], ref:"Matthew 1:18-25", title:"Matthew 1:18–25", desc:"The angel’s message to Joseph about Jesus’ birth." },
+  { keys:["wise men","magi","star","three kings","jesus birth","christmas"], ref:"Matthew 2:1-12", title:"Matthew 2:1–12", desc:"The visit of the wise men following the star to Jesus." },
+  { keys:["resurrection","risen","easter","empty tomb"], ref:"Luke 24:1-12", title:"Luke 24:1–12", desc:"The women discover Jesus’ empty tomb." },
+  { keys:["resurrection","risen","easter","mary magdalene"], ref:"John 20:1-18", title:"John 20:1–18", desc:"Jesus appears to Mary Magdalene after rising from the dead." },
+  { keys:["crucifixion","cross","calvary","jesus died","death of jesus","good friday"], ref:"Luke 23:26-49", title:"Luke 23:26–49", desc:"Jesus carries the cross and is crucified." },
+  { keys:["love","charity","kindness","relationship"], ref:"1 Corinthians 13:4-8", title:"1 Corinthians 13:4–8", desc:"What true love looks like." },
+  { keys:["love","love one another","new commandment"], ref:"John 13:34-35", title:"John 13:34–35", desc:"Jesus’ commandment to love one another." },
+  { keys:["anxiety","anxious","worry","stress","peace","afraid","fear"], ref:"Philippians 4:6-7", title:"Philippians 4:6–7", desc:"Bringing worries to God in prayer for peace." },
+  { keys:["fear","afraid","encouragement","hope","sad","lonely","strength"], ref:"Isaiah 41:10", title:"Isaiah 41:10", desc:"God’s promise to strengthen and help you." },
+  { keys:["forgive","forgiveness","anger","mercy"], ref:"Ephesians 4:32", title:"Ephesians 4:32", desc:"Being kind, compassionate, and forgiving." },
+  { keys:["wisdom","decision","guidance","direction","trust"], ref:"Proverbs 3:5-6", title:"Proverbs 3:5–6", desc:"Trusting the Lord with all your heart." },
+  { keys:["faith","trust","belief"], ref:"Hebrews 11:1-6", title:"Hebrews 11:1–6", desc:"What faith is and why it matters." },
+  { keys:["salvation","john 3:16","gospel","eternal life"], ref:"John 3:16-17", title:"John 3:16–17", desc:"God so loved the world that He gave His Son." },
+  { keys:["shepherd","psalm 23","comfort"], ref:"Psalm 23:1-6", title:"Psalm 23", desc:"The Lord is my shepherd." },
+  { keys:["creation","beginning","genesis"], ref:"Genesis 1:1-31", title:"Genesis 1", desc:"The creation of the heavens and the earth." },
+  { keys:["prayer","lord's prayer","lords prayer","how to pray"], ref:"Matthew 6:9-13", title:"Matthew 6:9–13", desc:"Jesus teaches the Lord’s Prayer." },
+  { keys:["strength","courage","brave"], ref:"Joshua 1:9", title:"Joshua 1:9", desc:"Be strong and courageous; God is with you." },
+  { keys:["beatitudes","sermon on the mount","blessed"], ref:"Matthew 5:1-12", title:"Matthew 5:1–12", desc:"The Beatitudes from the Sermon on the Mount." },
+  { keys:["prodigal son","lost son"], ref:"Luke 15:11-32", title:"Luke 15:11–32", desc:"The parable of the prodigal son." }
+];
+
+window.quickTopicSearch = (q) => {
+  const input = document.getElementById("verseTopicInput");
+  if (input) input.value = q;
+  searchVerseOrTopic();
+};
+
+window.loadReferenceIntoReader = async (refStr, labelTitle) => {
+  const readerPanel = document.getElementById("readerPanel");
+  const reader = document.getElementById("reader");
+  const title = document.getElementById("readerTitle");
+  const status = document.getElementById("readerStatus");
+  const langInfo = bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
+
+  readerPanel.style.display = "block";
+  title.textContent = labelTitle || refStr;
+  reader.setAttribute("dir", langInfo.dir || "ltr");
+  reader.innerHTML = `<p class="muted">Loading ${escapeHTML(labelTitle || refStr)}…</p>`;
+  status.textContent = langInfo.label;
+
+  try {
+    const trans = langInfo.source === "bible-api" ? langInfo.code : "web";
+    const r = await fetch(`https://bible-api.com/${encodeURIComponent(refStr)}?translation=${trans}`);
+    if (!r.ok) throw new Error("Reference not found");
+    const data = await r.json();
+    if (!data.verses || !data.verses.length) throw new Error("No verses returned");
+    title.textContent = data.reference || labelTitle || refStr;
+    reader.innerHTML = data.verses.map(v => `<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text.trim())}</div>`).join("");
+    status.textContent = langInfo.source === "bible-api"
+      ? `${langInfo.label} · bible-api.com`
+      : `Showing English (WEB) for direct reference lookup · bible-api.com`;
+    readerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    reader.innerHTML = `<p class="muted">Could not find "${escapeHTML(refStr)}". Try a format like <b>John 3:16</b>, <b>Luke 2:1-20</b>, or a topic like <b>Jesus’ birth</b>.</p>`;
+  }
+};
+
+window.searchVerseOrTopic = () => {
+  const input = document.getElementById("verseTopicInput");
+  const resultsEl = document.getElementById("verseSearchResults");
+  if (!input || !resultsEl) return;
+  const raw = input.value.trim();
+  if (!raw) {
+    resultsEl.innerHTML = "";
+    return;
+  }
+  const normalized = raw.toLowerCase().replace(/[’']/g, "'").replace(/jesus's/g, "jesus").replace(/jesus'/g, "jesus");
+  const isVerseRef = /^([1-3]?\s?[a-zA-Z]+)\s+\d+(:\d+(-\d+)?)?$/.test(raw.trim());
+
+  if (isVerseRef) {
+    resultsEl.innerHTML = `<div class="muted" style="font-size:12px">Loaded reference: <b>${escapeHTML(raw)}</b></div>`;
+    loadReferenceIntoReader(raw, raw);
+    return;
+  }
+
+  const matches = topicCatalog.filter(item =>
+    item.keys.some(k => normalized.includes(k) || k.includes(normalized)) ||
+    item.title.toLowerCase().includes(normalized) ||
+    item.desc.toLowerCase().includes(normalized)
+  );
+
+  if (matches.length) {
+    resultsEl.innerHTML = matches.map(m => `
+      <button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(m.ref)}','${escapeHTML(m.title)}')">
+        <div class="search-result-ref">📖 ${escapeHTML(m.title)}</div>
+        <div class="search-result-desc">${escapeHTML(m.desc)}</div>
+      </button>
+    `).join("");
+  } else {
+    resultsEl.innerHTML = `<button type="button" class="search-result-card" onclick="loadReferenceIntoReader('${escapeHTML(raw)}','${escapeHTML(raw)}')">
+      <div class="search-result-ref">Try loading “${escapeHTML(raw)}” as a Bible reference</div>
+      <div class="search-result-desc">No topic match found yet — click to search bible-api.com directly.</div>
+    </button>`;
+  }
+};
+
 function selectBook(book){selectedBook=book;document.getElementById("readerPanel").style.display="block";document.getElementById("readerTitle").textContent=book;const s=document.getElementById("chapterSelect");s.innerHTML=Array.from({length:chapterCounts[book]},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join("");renderBooks();loadChapter();}
 window.changeChapter = (delta) => {
   if (!selectedBook) return;
