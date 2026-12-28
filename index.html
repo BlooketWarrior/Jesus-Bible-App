@@ -96,7 +96,6 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
 .reward-history{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.reward-chip{background:#fff;border:1px solid #e6dac3;padding:6px 9px;border-radius:99px;font-size:12px}
 @media(max-width:780px){.dashboard-hero{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}header nav button{padding:9px 11px;font-size:12px}}
 @media(max-width:420px){.stats-grid{gap:9px}.stat-tile{padding:13px}.menu-card{min-height:132px;padding:14px}}
-
 </style>
 </head>
 <body>
@@ -104,8 +103,8 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
   <div class="loader-box">
     <img class="loader-logo" src="https://i.postimg.cc/nrV9ZCx6/Bible-app.png" alt="Jesus Bible App logo">
     <div class="loader-kicker">Daily Verse</div>
-    <p class="loader-verse" id="loaderVerseText">“Your word is a lamp unto my feet, and a light unto my path.”</p>
-    <div class="loader-ref" id="loaderVerseRef">Psalm 119:105 (KJV)</div>
+    <p class="loader-verse" id="loaderVerseText">“Your word is a lamp for my feet, a light on my path.”</p>
+    <div class="loader-ref" id="loaderVerseRef">Psalm 119:105 (WEB)</div>
     <div class="loader-bar" aria-hidden="true"></div>
   </div>
 </div>
@@ -200,19 +199,48 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
   <section id="page-bible" class="page">
     <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">The 66 books of Scripture</div><h1 class="section-heading" id="biblePageTitle" style="font-size:30px;margin:3px 0">Old Testament</h1><div class="muted">Search for a book, choose a chapter, and start reading.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
     <section class="card">
-      <div class="row space"><h2>Bible library</h2><span class="muted">King James Version</span></div>
+      <div class="row space"><h2>Bible library</h2><span class="muted" id="activeTranslationLabel">English · World English Bible</span></div>
       <input class="search" id="bookSearch" type="text" placeholder="Search for a Bible book..." oninput="renderBooks()">
       <div class="tabs"><button class="tab active" id="oldTab" onclick="setTestament('Old Testament')">Old Testament</button><button class="tab" id="newTab" onclick="setTestament('New Testament')">New Testament</button></div>
       <div class="books" id="books"></div>
       <div id="readerPanel" style="margin-top:20px;display:none">
-        <div class="row space"><h2 id="readerTitle">Select a book</h2><select id="chapterSelect" style="max-width:150px" onchange="loadChapter()"></select></div>
+        <div class="row space">
+          <h2 id="readerTitle">Select a book</h2>
+          <div class="row" style="gap:6px">
+            <button class="secondary" onclick="changeChapter(-1)">← Prev</button>
+            <select id="chapterSelect" style="max-width:140px" onchange="loadChapter()"></select>
+            <button class="secondary" onclick="changeChapter(1)">Next →</button>
+          </div>
+        </div>
         <div class="reader" id="reader"><p class="muted">Choose a book and chapter to begin reading.</p></div>
         <p class="muted" id="readerStatus"></p>
       </div>
     </section>
   </section>
+
   <section id="page-settings" class="page">
-    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your profile, background theme, and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="page-top"><div><div class="welcome-kicker" style="color:#9a783f">Your account</div><h1 class="section-heading" style="font-size:30px;margin:3px 0">Settings</h1><div class="muted">Manage your Bible language, profile, background theme, and account information.</div></div><button class="back-button" onclick="showPage('home')">← Home</button></div>
+    <div class="settings-card">
+      <div class="row space"><h2>Bible Language</h2><span class="muted" id="activeBibleLanguageName">English (WEB)</span></div>
+      <p class="muted">Choose the language for reading every book, chapter, and verse of the Bible.</p>
+      <label>Preferred Bible Language
+        <select id="bibleLanguageSelect" onchange="setBibleLanguage(this.value, true)">
+          <option value="en-web">English — World English Bible (WEB)</option>
+          <option value="en-kjv">English — King James Version (KJV)</option>
+          <option value="en-bsb">English — Berean Standard Bible (BSB)</option>
+          <option value="es-rvr">Spanish — Reina Valera 1909 (Español)</option>
+          <option value="zh-cuv">Chinese — Chinese Union Version (中文)</option>
+          <option value="fr-lsg">French — Louis Segond (Français)</option>
+          <option value="de-lut">German — Luther Bibel (Deutsch)</option>
+          <option value="pt-acf">Portuguese — Almeida Corrigida Fiel (Português)</option>
+          <option value="ru-syn">Russian — Synodal Translation (Русский)</option>
+          <option value="ko-krv">Korean — Korean Revised Version (한국어)</option>
+          <option value="ja-kougo">Japanese — Kougo-yaku (日本語)</option>
+          <option value="ar-svd">Arabic — Smith &amp; Van Dyke (العربية)</option>
+        </select>
+      </label>
+      <p class="status" id="languageStatus" aria-live="polite"></p>
+    </div>
     <div class="settings-card">
       <div class="row space"><h2>Backgrounds</h2><span class="muted" id="activeBackgroundLabel">Default</span></div>
       <p class="muted">Choose a liturgical season background for the app.</p>
@@ -234,7 +262,7 @@ header .header-user{display:flex;align-items:center;gap:8px;color:#f7f2e7;font-s
     <div class="settings-card"><button class="logout-button" onclick="signOutUser()">Log out of Jesus Bible App</button></div>
   </section>
 </main>
-<footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105 (KJV)<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
+<footer>“Your word is a lamp to my feet and a light to my path.” — Psalm 119:105<br>Read thoughtfully. Take time to reflect and apply what you learn.</footer>
 
 <div class="modal" id="authModal">
  <div class="modalbox">
@@ -264,13 +292,13 @@ import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasej
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
 const dailyVerses = [
-  { text:"“Your word is a lamp unto my feet, and a light unto my path.”", ref:"Psalm 119:105 (KJV)" },
-  { text:"“This is the day which the LORD hath made; we will rejoice and be glad in it.”", ref:"Psalm 118:24 (KJV)" },
-  { text:"“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”", ref:"Proverbs 3:5 (KJV)" },
-  { text:"“Fear thou not; for I am with thee: be not dismayed; for I am thy God.”", ref:"Isaiah 41:10 (KJV)" },
-  { text:"“I can do all things through Christ which strengtheneth me.”", ref:"Philippians 4:13 (KJV)" },
-  { text:"“Be strong and of a good courage; be not afraid, neither be thou dismayed.”", ref:"Joshua 1:9 (KJV)" },
-  { text:"“The LORD is my shepherd; I shall not want.”", ref:"Psalm 23:1 (KJV)" }
+  { text:"“Your word is a lamp for my feet, a light on my path.”", ref:"Psalm 119:105" },
+  { text:"“This is the day that the LORD has made. We will rejoice and be glad in it!”", ref:"Psalm 118:24" },
+  { text:"“Trust in the LORD with all your heart, and don’t lean on your own understanding.”", ref:"Proverbs 3:5" },
+  { text:"“Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God.”", ref:"Isaiah 41:10" },
+  { text:"“I can do all things through Christ, who strengthens me.”", ref:"Philippians 4:13" },
+  { text:"“Be strong and courageous. Don’t be afraid. Don’t be dismayed.”", ref:"Joshua 1:9" },
+  { text:"“The LORD is my shepherd; I shall lack nothing.”", ref:"Psalm 23:1" }
 ];
 (function initDailyLoaderVerse(){
   const now=new Date();
@@ -303,14 +331,63 @@ const firebaseConfig = {
   appId: "1:547347203750:web:0b60fcbd3a68e0afe4d667",
   measurementId: "G-9BK8C7S51J"
 };
-// Firebase Hosting site ID (used by Firebase CLI hosting configuration):
-// jesus-bible-app-1dc02
 let app, auth, database, firebaseReady=false, confirmationResult=null, recaptcha=null, currentUser=null, accountProfile={};
 try {
   if(firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase setup required");
   app=initializeApp(firebaseConfig); auth=getAuth(app); database=getDatabase(app); const analytics=getAnalytics(app); firebaseReady=true;
   onAuthStateChanged(auth, async user=>{currentUser=user; updateAccount(); if(user) await loadCloudProgress();});
 } catch(e) { console.info("Firebase not configured yet. Local mode enabled."); }
+
+const bibleLanguages = {
+  "en-web": { label:"English · World English Bible", short:"English (WEB)", source:"bible-api", code:"web", dir:"ltr" },
+  "en-kjv": { label:"English · King James Version", short:"English (KJV)", source:"bible-api", code:"kjv", dir:"ltr" },
+  "en-bsb": { label:"English · Berean Standard Bible", short:"English (BSB)", source:"bible-api", code:"bsb", dir:"ltr" },
+  "es-rvr": { label:"Spanish · Reina Valera 1909", short:"Spanish (RV1909)", source:"bolls", code:"RV1909", dir:"ltr" },
+  "zh-cuv": { label:"Chinese · Chinese Union Version", short:"Chinese (CUV)", source:"bolls", code:"CUV", dir:"ltr" },
+  "fr-lsg": { label:"French · Louis Segond", short:"French (LSG)", source:"bolls", code:"LSG", dir:"ltr" },
+  "de-lut": { label:"German · Luther Bibel", short:"German (LUT)", source:"bolls", code:"LUT", dir:"ltr" },
+  "pt-acf": { label:"Portuguese · Almeida Corrigida Fiel", short:"Portuguese (ACF)", source:"bolls", code:"ACF", dir:"ltr" },
+  "ru-syn": { label:"Russian · Synodal Translation", short:"Russian (SYNOD)", source:"bolls", code:"SYNOD", dir:"ltr" },
+  "ko-krv": { label:"Korean · Korean Revised Version", short:"Korean (KRV)", source:"bolls", code:"KRV", dir:"ltr" },
+  "ja-kougo": { label:"Japanese · Kougo-yaku", short:"Japanese (KOUGO)", source:"bolls", code:"KOUGO", dir:"ltr" },
+  "ar-svd": { label:"Arabic · Smith & Van Dyke", short:"Arabic (SVD)", source:"bolls", code:"SVD", dir:"rtl" }
+};
+
+let selectedBibleLang = localStorage.getItem("jesusBibleAppLanguage") || "en-web";
+if (!bibleLanguages[selectedBibleLang]) selectedBibleLang = "en-web";
+
+const bollsBookIds = {
+  "Genesis":1,"Exodus":2,"Leviticus":3,"Numbers":4,"Deuteronomy":5,"Joshua":6,"Judges":7,"Ruth":8,"1 Samuel":9,"2 Samuel":10,"1 Kings":11,"2 Kings":12,"1 Chronicles":13,"2 Chronicles":14,"Ezra":15,"Nehemiah":16,"Esther":17,"Job":18,"Psalms":19,"Proverbs":20,"Ecclesiastes":21,"Song of Solomon":22,"Isaiah":23,"Jeremiah":24,"Lamentations":25,"Ezekiel":26,"Daniel":27,"Hosea":28,"Joel":29,"Amos":30,"Obadiah":31,"Jonah":32,"Micah":33,"Nahum":34,"Habakkuk":35,"Zephaniah":36,"Haggai":37,"Zechariah":38,"Malachi":39,
+  "Matthew":40,"Mark":41,"Luke":42,"John":43,"Acts":44,"Romans":45,"1 Corinthians":46,"2 Corinthians":47,"Galatians":48,"Ephesians":49,"Philippians":50,"Colossians":51,"1 Thessalonians":52,"2 Thessalonians":53,"1 Timothy":54,"2 Timothy":55,"Titus":56,"Philemon":57,"Hebrews":58,"James":59,"1 Peter":60,"2 Peter":61,"1 John":62,"2 John":63,"3 John":64,"Jude":65,"Revelation":66
+};
+
+window.setBibleLanguage = async (langKey, sync=false) => {
+  if (!bibleLanguages[langKey]) langKey = "en-web";
+  selectedBibleLang = langKey;
+  localStorage.setItem("jesusBibleAppLanguage", langKey);
+  const info = bibleLanguages[langKey];
+  const select = document.getElementById("bibleLanguageSelect");
+  if (select) select.value = langKey;
+  const activeName = document.getElementById("activeBibleLanguageName");
+  if (activeName) activeName.textContent = info.short;
+  const libLabel = document.getElementById("activeTranslationLabel");
+  if (libLabel) libLabel.textContent = info.label;
+  const reader = document.getElementById("reader");
+  if (reader) reader.setAttribute("dir", info.dir || "ltr");
+  if (selectedBook) loadChapter();
+  const status = document.getElementById("languageStatus");
+  if (status && sync) {
+    status.textContent = `Bible language set to ${info.label}.`;
+    if (currentUser && database) {
+      try {
+        await update(ref(database, `users/${currentUser.uid}/preferences`), { bibleLanguage: langKey });
+        status.textContent = `Bible language set to ${info.label} and synced to your account.`;
+      } catch (e) {
+        console.warn("Language sync failed", e);
+      }
+    }
+  }
+};
 
 const liturgicalBackgrounds = [
   { id:"default", name:"Default (Sage & Cream)", colors:["#F6F5EF","#E8EEE5","#234B38"] },
@@ -339,32 +416,10 @@ function buildBackgroundCss(theme){
     };
   }
   const c=theme.colors;
-  if(c.length===2){
-    return {
-      bg:c[0],
-      glow:c[1],
-      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 100%)`
-    };
-  }
-  if(c.length===3){
-    return {
-      bg:c[0],
-      glow:c[1],
-      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 52%,${c[2]} 100%)`
-    };
-  }
-  if(c.length===4){
-    return {
-      bg:c[0],
-      glow:c[1],
-      bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 34%,${c[2]} 68%,${c[3]} 100%)`
-    };
-  }
-  return {
-    bg:c[0],
-    glow:c[1],
-    bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 25%,${c[2]} 50%,${c[3]} 75%,${c[4]} 100%)`
-  };
+  if(c.length===2) return { bg:c[0], glow:c[1], bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 100%)` };
+  if(c.length===3) return { bg:c[0], glow:c[1], bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 52%,${c[2]} 100%)` };
+  if(c.length===4) return { bg:c[0], glow:c[1], bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 34%,${c[2]} 68%,${c[3]} 100%)` };
+  return { bg:c[0], glow:c[1], bodyBg:`linear-gradient(135deg,${c[0]} 0%,${c[1]} 25%,${c[2]} 50%,${c[3]} 75%,${c[4]} 100%)` };
 }
 
 let selectedBackgroundId=localStorage.getItem("jesusBibleAppBackground")||"default";
@@ -485,14 +540,15 @@ function updateAccount(){
  else{document.getElementById("profileGender").value=accountProfile.gender||"";document.getElementById("profileDob").value=accountProfile.dateOfBirth||"";document.getElementById("profileCountry").value=accountProfile.country||"";}
 }
 
-
 window.toggleUserMenu=()=>{const menu=document.getElementById("userDropdown"),open=menu.classList.toggle("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded",String(open));};
 document.addEventListener("click",e=>{const wrap=document.querySelector(".user-menu-wrap");if(wrap&&!wrap.contains(e.target)){document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");}});
 window.openSettings=async()=>{
  document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");
  if(currentUser&&database){document.getElementById("settingsStatus").textContent="Loading profile…";try{const snap=await get(ref(database,`users/${currentUser.uid}/profile`));accountProfile=snap.exists()?snap.val():{};}catch(e){accountProfile={};document.getElementById("settingsStatus").textContent="Could not load saved profile details. You can still edit them.";}}
  renderBackgroundGrid();
- updateAccount();showPage("settings");
+ updateAccount();
+ setBibleLanguage(selectedBibleLang, false);
+ showPage("settings");
 };
 window.saveProfileSettings=async()=>{
  if(!currentUser||!database){document.getElementById("settingsStatus").textContent="Sign in to save profile details to your account.";return;}
@@ -518,26 +574,73 @@ window.scrollToSection=id=>document.getElementById(id).scrollIntoView({behavior:
 window.setTestament=t=>{testament=t;document.getElementById("biblePageTitle").textContent=t;document.getElementById("oldTab").classList.toggle("active",t==="Old Testament");document.getElementById("newTab").classList.toggle("active",t==="New Testament");renderBooks();};
 window.renderBooks=()=>{const q=document.getElementById("bookSearch").value.toLowerCase();const list=testament==="Old Testament"?oldBooks:newBooks;document.getElementById("books").innerHTML=list.filter(b=>b.toLowerCase().includes(q)).map(b=>`<button class="book ${selectedBook===b?'active':''}" data-book="${b.replaceAll('"','&quot;')}">${b}<small>${chapterCounts[b]} chapters</small></button>`).join("");document.querySelectorAll(".book").forEach(el=>el.addEventListener("click",()=>selectBook(el.dataset.book)));};
 function selectBook(book){selectedBook=book;document.getElementById("readerPanel").style.display="block";document.getElementById("readerTitle").textContent=book;const s=document.getElementById("chapterSelect");s.innerHTML=Array.from({length:chapterCounts[book]},(_,i)=>`<option value="${i+1}">Chapter ${i+1}</option>`).join("");renderBooks();loadChapter();}
-async function loadChapter(){if(!selectedBook)return;const chapter=document.getElementById("chapterSelect").value;const reader=document.getElementById("reader");reader.textContent="Loading Scripture…";document.getElementById("readerStatus").textContent="King James Version · Bible text provided by bible-api.com";try{const ref=encodeURIComponent(selectedBook+" "+chapter);const r=await fetch("https://bible-api.com/"+ref+"?translation=kjv");if(!r.ok)throw new Error("Could not load passage");const data=await r.json();reader.innerHTML=data.verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");}catch(e){reader.textContent="Unable to load this chapter right now. Please check your internet connection and try again.";}}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+window.changeChapter = (delta) => {
+  if (!selectedBook) return;
+  const select = document.getElementById("chapterSelect");
+  const next = Number(select.value) + delta;
+  if (next >= 1 && next <= chapterCounts[selectedBook]) {
+    select.value = String(next);
+    loadChapter();
+  }
+};
+function stripTags(html){
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  return (tmp.textContent || tmp.innerText || "").trim();
+}
+async function loadChapter(){
+  if(!selectedBook)return;
+  const chapter=document.getElementById("chapterSelect").value;
+  const reader=document.getElementById("reader");
+  const status=document.getElementById("readerStatus");
+  const langInfo=bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
+  reader.setAttribute("dir", langInfo.dir || "ltr");
+  reader.innerHTML=`<p class="muted">Loading ${escapeHTML(selectedBook)} ${escapeHTML(chapter)}…</p>`;
+  status.textContent=langInfo.label;
+
+  try{
+    let verses = [];
+    if(langInfo.source === "bible-api"){
+      const query=encodeURIComponent(`${selectedBook} ${chapter}`);
+      const r=await fetch(`https://bible-api.com/${query}?translation=${langInfo.code}`);
+      if(!r.ok) throw new Error("Passage not found");
+      const data=await r.json();
+      if(!data.verses || !data.verses.length) throw new Error("No verses returned");
+      verses=data.verses.map(v=>({ verse:v.verse, text:v.text.trim() }));
+      status.textContent=`${langInfo.label} · bible-api.com`;
+    } else {
+      const bookId=bollsBookIds[selectedBook];
+      if(!bookId) throw new Error("Book ID not found");
+      const r=await fetch(`https://bolls.life/get-chapter/${langInfo.code}/${bookId}/${chapter}/`);
+      if(!r.ok) throw new Error("Chapter not found");
+      const data=await r.json();
+      if(!Array.isArray(data) || !data.length) throw new Error("No verses returned");
+      verses=data.map(v=>({ verse:v.verse, text:stripTags(v.text) }));
+      status.textContent=`${langInfo.label} · bolls.life`;
+    }
+    reader.innerHTML=verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");
+  }catch(e){
+    reader.innerHTML=`<p class="muted">Unable to load ${escapeHTML(selectedBook)} ${escapeHTML(chapter)} in ${escapeHTML(langInfo.short)} right now. Check your internet connection or try another language in Settings.</p>`;
+  }
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 window.startTimer=()=>{if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);const elapsed=3600-timerSeconds;progress.days[todayKey()]=(progress.days[todayKey()]||0)+1;if(progress.days[todayKey()]>=3600&&!progress.studyDates.includes(todayKey()))progress.studyDates.push(todayKey());document.getElementById("timer").textContent=`${String(Math.floor(timerSeconds/60)).padStart(2,"0")}:${String(timerSeconds%60).padStart(2,"0")}`;document.getElementById("timerBar").style.width=(elapsed/3600*100)+"%";if(elapsed%15===0)persist();if(timerSeconds===0){pauseTimer();if(!progress.days[todayKey()+"_done"]){progress.days[todayKey()+"_done"]=true;progress.completed=(progress.completed||0)+1;progress.streak=currentReadingStreak();}persist();document.getElementById("timerMessage").textContent="Challenge complete! Great job spending an hour in Scripture.";alert("Daily Bible reading challenge completed!");}},1000);document.getElementById("timerStart").textContent="Reading…";};
 window.pauseTimer=()=>{clearInterval(timerInterval);timerInterval=null;document.getElementById("timerStart").textContent="Resume reading";persist();};
 window.resetTimer=()=>{pauseTimer();timerSeconds=3600;document.getElementById("timer").textContent="60:00";document.getElementById("timerBar").style.width="0%";document.getElementById("timerMessage").textContent="Timer reset. Start whenever you're ready.";};
 const suggestions=[
- {keys:["day","today","morning","start"],verse:"Psalm 118:24",text:"This is the day which the LORD hath made; we will rejoice and be glad in it.",tip:"Begin today with gratitude. Consider writing down one thing you are thankful for."},
- {keys:["anxious","anxiety","worry","stress","afraid"],verse:"Philippians 4:6-7",text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",tip:"Read Philippians 4 and take a moment to pray about what is weighing on you."},
- {keys:["sad","lonely","hope","hard","encouragement"],verse:"Isaiah 41:10",text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee.",tip:"Read Isaiah 41 and reflect on the promise of God's presence."},
- {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you.",tip:"Study Ephesians 4:25–32 and think about one practical way to show kindness."},
- {keys:["love","friend","relationship"],verse:"1 Corinthians 13:4",text:"Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up.",tip:"Read 1 Corinthians 13 and reflect on what patient, generous love looks like."},
- {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
- {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is the substance of things hoped for, the evidence of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
+ {keys:["day","today","morning","start"],verse:"Psalm 118:24",text:"This is the day that the LORD has made. We will rejoice and be glad in it!",tip:"Begin today with gratitude. Consider writing down one thing you are thankful for."},
+ {keys:["anxious","anxiety","worry","stress","afraid"],verse:"Philippians 4:6-7",text:"In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.",tip:"Read Philippians 4 and take a moment to pray about what is weighing on you."},
+ {keys:["sad","lonely","hope","hard","encouragement"],verse:"Isaiah 41:10",text:"Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you.",tip:"Read Isaiah 41 and reflect on the promise of God's presence."},
+ {keys:["forgive","forgiveness","anger"],verse:"Ephesians 4:32",text:"And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.",tip:"Study Ephesians 4:25–32 and think about one practical way to show kindness."},
+ {keys:["love","friend","relationship"],verse:"1 Corinthians 13:4",text:"Love is patient and is kind. Love doesn’t envy. Love doesn’t brag, is not proud.",tip:"Read 1 Corinthians 13 and reflect on what patient, generous love looks like."},
+ {keys:["wisdom","decision","choose"],verse:"Proverbs 3:5-6",text:"Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.",tip:"Read Proverbs 3 and consider what it means to seek God's direction."},
+ {keys:["faith","trust"],verse:"Hebrews 11:1",text:"Now faith is assurance of things hoped for, proof of things not seen.",tip:"Read Hebrews 11 and notice the examples of people who trusted God."}
 ];
 window.sendChat=()=>{
  const input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;
  addBubble(q,"user");input.value="";
  const lower=q.toLowerCase();
  let answer="";
- // Match questions about Jesus' birth and Christmas with the relevant narrative passage.
  if(/(birth|born|nativity|christmas|manger|shepherd|bethlehem|virgin mary)/i.test(lower) &&
     /(jesus|christ|birth|born|nativity|christmas|manger|shepherd|bethlehem|mary)/i.test(lower)){
    answer="**Luke 2:1–20:** The most detailed account of the birth itself. It covers the Roman census, Mary and Joseph traveling to Bethlehem, Jesus being laid in a manger, and the angels announcing the news to the shepherds.\n\nYou can also read **Matthew 1:18–25** for the angel's message to Joseph and **Matthew 2:1–12** for the visit of the wise men.";
@@ -559,8 +662,7 @@ window.sendChat=()=>{
 function addBubble(t,type){
  const el=document.createElement("div");el.className="bubble "+type;
  if(type==="bot"){
-   // Safely render the limited bold formatting used in Bible Guide responses.
-   const safe=escapeHTML(t).replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\n/g,"<br>");
+   const safe=escapeHTML(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
    el.innerHTML=safe;
  }else el.textContent=t;
  const log=document.getElementById("chatlog");log.appendChild(el);log.scrollTop=log.scrollHeight;
@@ -576,9 +678,12 @@ window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Fi
 window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
 window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
 async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.preferences?.bibleLanguage){setBibleLanguage(cloudData.preferences.bibleLanguage,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-document.getElementById("timer").textContent="60:00";applyBackgroundTheme(selectedBackgroundId,false);renderBooks();renderProgress();updateAccount();
+document.getElementById("timer").textContent="60:00";
+applyBackgroundTheme(selectedBackgroundId,false);
+setBibleLanguage(selectedBibleLang,false);
+renderBooks();renderProgress();updateAccount();
 </script>
 </body>
 </html>
