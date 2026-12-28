@@ -338,6 +338,55 @@ footer:first-line{color:var(--green);font-weight:600}
   .tabs{width:100%}
   .tab{flex:1;padding:8px 9px;font-size:13px}
 }
+
+.reader-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:14px;padding:12px 16px;border-radius:16px;
+  background:var(--green-soft);border:1px solid rgba(28,67,49,.12);
+}
+.reader-toolbar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.reader-toolbar select{width:auto;min-width:170px;padding:8px 11px;font-size:13px}
+.reader-toolbar button{padding:8px 13px;font-size:13px}
+.verse{
+  padding:12px 10px;border-bottom:1px solid rgba(28,67,49,.07);
+  border-radius:12px;transition:background .18s ease,box-shadow .18s ease;
+}
+.verse:last-child{border-bottom:0}
+.verse.speaking{background:rgba(201,157,83,.22);box-shadow:inset 3px 0 0 var(--gold)}
+.verse.hl-yellow{background:rgba(250,224,114,.42)}
+.verse.hl-green{background:rgba(167,227,184,.42)}
+.verse.hl-blue{background:rgba(166,214,250,.42)}
+.verse.hl-rose{background:rgba(247,182,197,.42)}
+.verse-actions{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin-top:8px;font-family:'Inter',system-ui,sans-serif;
+}
+.verse-mini-btn{
+  padding:4px 9px;font-size:11.5px;border-radius:8px;
+  background:#fff;color:var(--green);border:1px solid rgba(28,67,49,.16);box-shadow:none;
+}
+.verse-mini-btn:hover{background:var(--green-soft);box-shadow:none;filter:none;transform:none}
+.verse-mini-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.swatch-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle;border:1px solid rgba(0,0,0,.2)}
+.verse-note-box{
+  margin-top:8px;padding:10px 12px;border-radius:11px;
+  background:#fffefa;border:1px solid rgba(201,157,83,.45);
+  font-family:'Inter',system-ui,sans-serif;font-size:13px;
+}
+.verse-note-box textarea{
+  min-height:68px;padding:8px 10px;font-size:13px;margin-bottom:6px;
+}
+.annotations-panel{
+  margin-top:16px;padding:16px 18px;border-radius:18px;
+  background:#fafbf8;border:1px solid var(--line);
+}
+.annotation-item{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-top:8px;
+}
+.annotation-item-ref{font-weight:700;color:var(--green);font-size:13px}
+.annotation-item-note{font-size:13px;color:var(--ink);margin-top:3px;white-space:pre-wrap}
+
 </style>
 </head>
 <body>
@@ -473,7 +522,33 @@ footer:first-line{color:var(--green);font-weight:600}
             <button class="secondary" onclick="changeChapter(1)">Next →</button>
           </div>
         </div>
+        <div class="reader-toolbar" id="readerToolbar">
+          <div class="reader-toolbar-group">
+            <button type="button" id="ttsPlayBtn" onclick="toggleReadAloud()">🔊 Read chapter</button>
+            <button type="button" class="secondary" id="ttsStopBtn" onclick="stopReadAloud()">⏹ Stop</button>
+            <select id="ttsVoiceSelect" title="Choose reading voice"><option value="">Default voice</option></select>
+            <select id="ttsRateSelect" title="Reading speed" onchange="updateSpeechRate()">
+              <option value="0.85">0.85× Slow</option>
+              <option value="1" selected>1.0× Normal</option>
+              <option value="1.15">1.15× Fast</option>
+            </select>
+          </div>
+          <div class="reader-toolbar-group">
+            <span class="muted" style="font-size:12px">Highlight color:</span>
+            <button type="button" class="verse-mini-btn active" data-hl="yellow" onclick="setActiveHighlight('yellow')"><span class="swatch-dot" style="background:#fae072"></span>Gold</button>
+            <button type="button" class="verse-mini-btn" data-hl="green" onclick="setActiveHighlight('green')"><span class="swatch-dot" style="background:#a7e3b8"></span>Sage</button>
+            <button type="button" class="verse-mini-btn" data-hl="blue" onclick="setActiveHighlight('blue')"><span class="swatch-dot" style="background:#a6d6fa"></span>Sky</button>
+            <button type="button" class="verse-mini-btn" data-hl="rose" onclick="setActiveHighlight('rose')"><span class="swatch-dot" style="background:#f7b6c5"></span>Rose</button>
+          </div>
+        </div>
         <div class="reader" id="reader"><p class="muted">Choose a book and chapter to begin reading.</p></div>
+        <div class="annotations-panel" id="annotationsPanel">
+          <div class="row space">
+            <strong style="color:var(--green);font-size:14px">My Highlights &amp; Notes</strong>
+            <span class="muted" id="annotationSyncStatus" style="font-size:12px">Saved to your account</span>
+          </div>
+          <div id="annotationsList"><p class="muted" style="font-size:13px;margin:8px 0 0">Select a book and chapter to highlight verses or add notes.</p></div>
+        </div>
         <p class="muted" id="readerStatus"></p>
       </div>
     </section>
@@ -948,6 +1023,251 @@ function stripTags(html){
   tmp.innerHTML = html;
   return (tmp.textContent || tmp.innerText || "").trim();
 }
+
+// Speech synthesis (Read Aloud)
+let ttsUtterance = null;
+let ttsPlaying = false;
+let ttsPaused = false;
+let ttsRate = 1;
+let activeHighlightColor = "yellow";
+let currentReaderContext = { book: "", chapter: "", label: "", verses: [] };
+let userAnnotations = JSON.parse(localStorage.getItem("jesusBibleAppAnnotations") || '{"highlights":{},"notes":{}}');
+if (!userAnnotations.highlights) userAnnotations.highlights = {};
+if (!userAnnotations.notes) userAnnotations.notes = {};
+
+function populateVoices() {
+  const sel = document.getElementById("ttsVoiceSelect");
+  if (!sel || !("speechSynthesis" in window)) return;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">Default voice</option>' + voices.map((v, i) =>
+    `<option value="${i}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`
+  ).join("");
+  if (prev) sel.value = prev;
+}
+if ("speechSynthesis" in window) {
+  populateVoices();
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+window.updateSpeechRate = () => {
+  const el = document.getElementById("ttsRateSelect");
+  ttsRate = el ? Number(el.value) || 1 : 1;
+};
+
+window.stopReadAloud = () => {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  ttsPlaying = false;
+  ttsPaused = false;
+  ttsUtterance = null;
+  document.querySelectorAll(".verse.speaking").forEach(v => v.classList.remove("speaking"));
+  const btn = document.getElementById("ttsPlayBtn");
+  if (btn) btn.textContent = "🔊 Read chapter";
+};
+
+function speakVerseList(verses, startIdx = 0) {
+  if (!("speechSynthesis" in window)) {
+    alert("Text-to-speech is not supported in this browser.");
+    return;
+  }
+  if (!verses || !verses.length) {
+    alert("Please select a book or passage first to have it read aloud.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  ttsPlaying = true;
+  ttsPaused = false;
+  const btn = document.getElementById("ttsPlayBtn");
+  if (btn) btn.textContent = "⏸ Pause";
+
+  const voices = window.speechSynthesis.getVoices() || [];
+  const voiceIdx = document.getElementById("ttsVoiceSelect")?.value;
+  const chosenVoice = voiceIdx !== "" && voices[Number(voiceIdx)] ? voices[Number(voiceIdx)] : null;
+  const langInfo = bibleLanguages[selectedBibleLang] || bibleLanguages["en-web"];
+
+  let idx = startIdx;
+  const next = () => {
+    document.querySelectorAll(".verse.speaking").forEach(v => v.classList.remove("speaking"));
+    if (!ttsPlaying || idx >= verses.length) {
+      stopReadAloud();
+      return;
+    }
+    const item = verses[idx];
+    const verseEl = document.querySelector(`.verse[data-verse="${item.verse}"]`);
+    if (verseEl) {
+      verseEl.classList.add("speaking");
+      verseEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    const utter = new SpeechSynthesisUtterance(item.text);
+    utter.rate = ttsRate;
+    if (chosenVoice) utter.voice = chosenVoice;
+    else utter.lang = langInfo.dir === "rtl" ? "ar" : (selectedBibleLang.split("-")[0] || "en");
+    utter.onend = () => { idx += 1; next(); };
+    utter.onerror = () => { idx += 1; next(); };
+    ttsUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  };
+  next();
+}
+
+window.toggleReadAloud = () => {
+  if (!currentReaderContext.verses.length) {
+    alert("Select a book and chapter first to have it read aloud.");
+    return;
+  }
+  if (ttsPlaying && !ttsPaused && "speechSynthesis" in window) {
+    window.speechSynthesis.pause();
+    ttsPaused = true;
+    const btn = document.getElementById("ttsPlayBtn");
+    if (btn) btn.textContent = "▶ Resume";
+    return;
+  }
+  if (ttsPaused && "speechSynthesis" in window) {
+    window.speechSynthesis.resume();
+    ttsPaused = false;
+    const btn = document.getElementById("ttsPlayBtn");
+    if (btn) btn.textContent = "⏸ Pause";
+    return;
+  }
+  speakVerseList(currentReaderContext.verses, 0);
+};
+
+window.readFromVerse = (verseNum) => {
+  const idx = currentReaderContext.verses.findIndex(v => String(v.verse) === String(verseNum));
+  speakVerseList(currentReaderContext.verses, idx >= 0 ? idx : 0);
+};
+
+window.setActiveHighlight = (color) => {
+  activeHighlightColor = color;
+  document.querySelectorAll(".reader-toolbar .verse-mini-btn[data-hl]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.hl === color);
+  });
+};
+
+function annotationKey(verseNum) {
+  const prefix = currentReaderContext.label || `${currentReaderContext.book} ${currentReaderContext.chapter}`;
+  return `${prefix}:${verseNum}`;
+}
+
+async function saveAnnotations() {
+  localStorage.setItem("jesusBibleAppAnnotations", JSON.stringify(userAnnotations));
+  const statusEl = document.getElementById("annotationSyncStatus");
+  if (currentUser && database) {
+    try {
+      await update(ref(database, `users/${currentUser.uid}`), {
+        annotations: userAnnotations,
+        updatedAt: new Date().toISOString()
+      });
+      if (statusEl) statusEl.textContent = "Synced to your account";
+    } catch (e) {
+      if (statusEl) statusEl.textContent = "Saved on this device";
+    }
+  } else if (statusEl) {
+    statusEl.textContent = "Saved on this device (sign in to sync)";
+  }
+  renderAnnotationsList();
+}
+
+window.toggleVerseHighlight = async (verseNum) => {
+  if (!currentReaderContext.label) return;
+  const key = annotationKey(verseNum);
+  if (userAnnotations.highlights[key] === activeHighlightColor) {
+    delete userAnnotations.highlights[key];
+  } else {
+    userAnnotations.highlights[key] = activeHighlightColor;
+  }
+  await saveAnnotations();
+  renderReaderVerses();
+};
+
+window.toggleVerseNoteEditor = (verseNum) => {
+  const box = document.getElementById(`noteBox-${verseNum}`);
+  if (!box) return;
+  const show = box.style.display === "none";
+  box.style.display = show ? "block" : "none";
+  if (show) {
+    const ta = document.getElementById(`noteInput-${verseNum}`);
+    if (ta) ta.focus();
+  }
+};
+
+window.saveVerseNote = async (verseNum) => {
+  if (!currentReaderContext.label) return;
+  const key = annotationKey(verseNum);
+  const ta = document.getElementById(`noteInput-${verseNum}`);
+  const text = (ta ? ta.value : "").trim();
+  if (text) userAnnotations.notes[key] = text;
+  else delete userAnnotations.notes[key];
+  await saveAnnotations();
+  renderReaderVerses();
+};
+
+window.deleteAnnotationEntry = async (key, type) => {
+  if (type === "highlight") delete userAnnotations.highlights[key];
+  if (type === "note") delete userAnnotations.notes[key];
+  await saveAnnotations();
+  renderReaderVerses();
+};
+
+function renderAnnotationsList() {
+  const listEl = document.getElementById("annotationsList");
+  if (!listEl) return;
+  const keys = Array.from(new Set([
+    ...Object.keys(userAnnotations.highlights || {}),
+    ...Object.keys(userAnnotations.notes || {})
+  ]));
+  if (!keys.length) {
+    listEl.innerHTML = '<p class="muted" style="font-size:13px;margin:8px 0 0">No highlights or notes yet. Click <b>Highlight</b> or <b>Note</b> on any verse.</p>';
+    return;
+  }
+  listEl.innerHTML = keys.map(k => {
+    const hl = userAnnotations.highlights[k];
+    const note = userAnnotations.notes[k];
+    const colorMap = { yellow:"#fae072", green:"#a7e3b8", blue:"#a6d6fa", rose:"#f7b6c5" };
+    return `<div class="annotation-item">
+      <div>
+        <div class="annotation-item-ref">
+          ${hl ? `<span class="swatch-dot" style="background:${colorMap[hl] || "#fae072"}"></span>` : "📝 "}
+          ${escapeHTML(k)}
+        </div>
+        ${note ? `<div class="annotation-item-note">${escapeHTML(note)}</div>` : ""}
+      </div>
+      <div class="row" style="gap:5px">
+        ${note ? `<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','note')">Delete note</button>` : ""}
+        ${hl ? `<button type="button" class="verse-mini-btn" onclick="deleteAnnotationEntry('${escapeHTML(k)}','highlight')">Unhighlight</button>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderReaderVerses() {
+  const reader = document.getElementById("reader");
+  if (!reader || !currentReaderContext.verses.length) return;
+  reader.innerHTML = currentReaderContext.verses.map(v => {
+    const key = annotationKey(v.verse);
+    const hl = userAnnotations.highlights[key] || "";
+    const note = userAnnotations.notes[key] || "";
+    const hlClass = hl ? ` hl-${hl}` : "";
+    return `<div class="verse${hlClass}" data-verse="${v.verse}">
+      <div><b>${v.verse}</b>${escapeHTML(v.text)}</div>
+      <div class="verse-actions">
+        <button type="button" class="verse-mini-btn" onclick="readFromVerse(${v.verse})">🔊 Read</button>
+        <button type="button" class="verse-mini-btn ${hl ? "active" : ""}" onclick="toggleVerseHighlight(${v.verse})">${hl ? "Highlighted" : "Highlight"}</button>
+        <button type="button" class="verse-mini-btn ${note ? "active" : ""}" onclick="toggleVerseNoteEditor(${v.verse})">${note ? "Edit note" : "Note"}</button>
+      </div>
+      ${note ? `<div class="verse-note-box"><strong>Note:</strong> ${escapeHTML(note)}</div>` : ""}
+      <div class="verse-note-box" id="noteBox-${v.verse}" style="display:none">
+        <textarea id="noteInput-${v.verse}" placeholder="Write your note for ${escapeHTML(key)}...">${escapeHTML(note)}</textarea>
+        <div class="row" style="gap:6px">
+          <button type="button" class="verse-mini-btn active" onclick="saveVerseNote(${v.verse})">Save note</button>
+          <button type="button" class="verse-mini-btn" onclick="toggleVerseNoteEditor(${v.verse})">Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  renderAnnotationsList();
+}
+
 window.loadChapter = async function loadChapter(){
   if(!selectedBook)return;
   const chapter=document.getElementById("chapterSelect").value;
@@ -978,7 +1298,9 @@ window.loadChapter = async function loadChapter(){
       verses=data.map(v=>({ verse:v.verse, text:stripTags(v.text) }));
       status.textContent=`${langInfo.label} · bolls.life`;
     }
-    reader.innerHTML=verses.map(v=>`<div class="verse"><b>${v.verse}</b>${escapeHTML(v.text)}</div>`).join("");
+    stopReadAloud();
+    currentReaderContext = { book: selectedBook, chapter: String(chapter), label: `${selectedBook} ${chapter}`, verses };
+    renderReaderVerses();
   }catch(e){
     reader.innerHTML=`<p class="muted">Unable to load ${escapeHTML(selectedBook)} ${escapeHTML(chapter)} in ${escapeHTML(langInfo.short)} right now. Check your internet connection or try another language in Settings.</p>`;
   }
@@ -1038,7 +1360,7 @@ window.sendPhoneCode=async()=>{if(!firebaseReady)return authMessage("Add your Fi
 window.verifyPhoneCode=async()=>{try{if(!confirmationResult)return authMessage("Request a verification code first.");await confirmationResult.confirm(document.getElementById("phoneCode").value);closeAuth();}catch(e){authMessage(e.message);}};
 window.signOutUser=async()=>{try{if(auth&&currentUser)await signOut(auth);document.getElementById("userDropdown").classList.remove("open");document.getElementById("userMenuTrigger").setAttribute("aria-expanded","false");showPage("home");}catch(e){console.error(e);authMessage("Could not sign out: "+e.message);}};
 async function saveCloudProgress(){if(!database||!currentUser)return;try{await update(ref(database,`users/${currentUser.uid}`),{progress,updatedAt:new Date().toISOString()});}catch(e){console.warn("Realtime Database progress save failed",e);}}
-async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.preferences?.bibleLanguage){setBibleLanguage(cloudData.preferences.bibleLanguage,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
+async function loadCloudProgress(){if(!database||!currentUser)return;try{const snapshot=await get(ref(database,`users/${currentUser.uid}`));if(snapshot.exists()){const cloudData=snapshot.val();accountProfile=cloudData.profile||{};updateAccount();if(cloudData.preferences?.background){applyBackgroundTheme(cloudData.preferences.background,false);}if(cloudData.preferences?.bibleLanguage){setBibleLanguage(cloudData.preferences.bibleLanguage,false);}if(cloudData.progress){progress=cloudData.progress;localStorage.setItem("jesusBibleAppProgress",JSON.stringify(progress));renderProgress();}if(typeof cloudData.notes==="string"){localStorage.setItem("jesusBibleAppNotes",cloudData.notes);document.getElementById("notes").value=cloudData.notes;}if(cloudData.annotations){userAnnotations=cloudData.annotations;localStorage.setItem("jesusBibleAppAnnotations",JSON.stringify(userAnnotations));renderAnnotationsList();}}}catch(e){console.warn("Realtime Database load failed",e);document.getElementById("accountStatus").textContent="Signed in, but database sync failed. Check Realtime Database rules.";}}
 document.getElementById("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
 document.getElementById("timer").textContent="60:00";
 applyBackgroundTheme(selectedBackgroundId,false);
